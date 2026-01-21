@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel Tables Guide - Excel Mastery</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .table-type-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: var(--font-size-xs);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .badge-basic {
+            background: #DBEAFE;
+            color: #1D4ED8;
+        }
+        .badge-pivot {
+            background: #F3E8FF;
+            color: #7C3AED;
+        }
+        .badge-advanced {
+            background: #FEF3C7;
+            color: #D97706;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../home.html" class="nav-logo">
+                <img src="../images/logo.jpg" alt="Proximo Group">
+            </a>
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <span class="hamburger"></span>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="../home.html" class="nav-link">Home</a></li>
+                <li><a href="beginner.html" class="nav-link">Beginner</a></li>
+                <li><a href="intermediate.html" class="nav-link">Intermediate</a></li>
+                <li><a href="advanced.html" class="nav-link">Advanced</a></li>
+                <li><a href="tables.html" class="nav-link active">Tables</a></li>
+                <li><a href="videos.html" class="nav-link">Videos</a></li>
+                <li><a href="shortcuts.html" class="nav-link">Shortcuts</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <span class="level-badge" style="background: #E0E7FF; color: #4338CA;">Tables</span>
+            <h1 class="page-title">Mastering Excel Tables</h1>
+            <p class="page-description">Learn how to create, format, and leverage the power of Excel Tables and PivotTables. Tables transform raw data into organized, filterable, and formula-friendly structures.</p>
+            <button class="btn btn-download" onclick="generatePDF('tables')" style="margin-top: 1rem;">
+                📄 Download Reference Guide (PDF)
+            </button>
+        </div>
+    </header>
+
+    <!-- Modules Section -->
+    <section class="modules-section">
+        <div class="container">
+            <div class="modules-container">
+
+                <!-- Module 1: Creating Excel Tables -->
+                <div class="module-card" id="module-1">
+                    <div class="module-header" onclick="toggleModule('module-1')">
+                        <div class="module-info">
+                            <span class="module-number">1</span>
+                            <div>
+                                <h3 class="module-title">Creating Excel Tables</h3>
+                                <p class="module-subtitle">Convert your data into a powerful Excel Table</p>
+                            </div>
+                        </div>
+                        <span class="module-toggle">&#9660;</span>
+                    </div>
+                    <div class="module-content">
+                        <span class="table-type-badge badge-basic">Basic Table</span>
+                        <p style="margin-top: 15px;">Excel Tables are special data structures that provide automatic formatting, filtering, and formula capabilities. Converting your data range to a table unlocks powerful features that make data management much easier.</p>
+
+                        <div class="steps-container">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <div class="step-content">
+                                    <h4>Select Your Data</h4>
+                                    <p>Click anywhere within your data range. Excel will automatically detect the boundaries of your data when creating the table. Make sure your data has headers in the first row.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <div class="step-content">
+                                    <h4>Create the Table</h4>
+                                    <p>Press <strong>Ctrl+T</strong> or go to Insert tab > Table. The "Create Table" dialog will appear showing the detected range. Ensure "My table has headers" is checked if your first row contains column names.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <div class="step-content">
+                                    <h4>Confirm the Range</h4>
+                                    <p>Verify the range shown in the dialog is correct. If needed, adjust it by typing a new range or selecting cells with your mouse. Click OK to create the table.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">4</span>
+                                <div class="step-content">
+                                    <h4>Name Your Table</h4>
+                                    <p>Click anywhere in the table, then go to the Table Design tab. In the Properties group, you'll see "Table Name". Give your table a meaningful name (no spaces allowed) like "SalesData" or "EmployeeList".</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Excel Demo -->
+                        <div class="excel-demo">
+                            <div class="excel-titlebar">
+                                <div class="dots">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                                <span class="title">CreateTable.xlsx</span>
+                            </div>
+                            <div class="excel-ribbon">
+                                <span class="ribbon-tab">Home</span>
+                                <span class="ribbon-tab active">Insert</span>
+                                <span class="ribbon-tab">Table Design</span>
+                            </div>
+                            <div class="excel-formula-bar">
+                                <span class="name-box">A1</span>
+                                <span class="fx">fx</span>
+                                <span class="formula-input">Product</span>
+                            </div>
+                            <div class="excel-table-container">
+                                <table class="excel-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="row-num"></th>
+                                            <th class="col-header">A</th>
+                                            <th class="col-header">B</th>
+                                            <th class="col-header">C</th>
+                                            <th class="col-header">D</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="row-num">1</td>
+                                            <td style="background: #4472C4; color: white; font-weight: bold;">Product &#9660;</td>
+                                            <td style="background: #4472C4; color: white; font-weight: bold;">Category &#9660;</td>
+                                            <td style="background: #4472C4; color: white; font-weight: bold;">Price &#9660;</td>
+                                            <td style="background: #4472C4; color: white; font-weight: bold;">Stock &#9660;</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">2</td>
+                                            <td style="background: #D6DCE5;">Laptop Pro</td>
+                                            <td style="background: #D6DCE5;">Electronics</td>
+                                            <td style="background: #D6DCE5; text-align: right;">&#163;899.00</td>
+                                            <td style="background: #D6DCE5; text-align: right;">45</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">3</td>
+                                            <td style="background: #E9EBF5;">Wireless Mouse</td>
+                                            <td style="background: #E9EBF5;">Electronics</td>
+                                            <td style="background: #E9EBF5; text-align: right;">&#163;29.99</td>
+                                            <td style="background: #E9EBF5; text-align: right;">120</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">4</td>
+                                            <td style="background: #D6DCE5;">Office Chair</td>
+                                            <td style="background: #D6DCE5;">Furniture</td>
+                                            <td style="background: #D6DCE5; text-align: right;">&#163;249.00</td>
+                                            <td style="background: #D6DCE5; text-align: right;">32</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">5</td>
+                                            <td style="background: #E9EBF5;">Desk Lamp</td>
+                                            <td style="background: #E9EBF5;">Furniture</td>
+                                            <td style="background: #E9EBF5; text-align: right;">&#163;45.00</td>
+                                            <td style="background: #E9EBF5; text-align: right;">78</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="excel-caption">Data converted to an Excel Table with automatic formatting, filter dropdowns, and banded rows.</div>
+                        </div>
+
+                        <div class="tips-box">
+                            <h4>&#128161; Pro Tip</h4>
+                            <p>When you add data directly below a table, Excel automatically expands the table to include it. This makes tables perfect for growing datasets!</p>
+                        </div>
+
+                        <div class="module-actions">
+                            <button class="btn btn-download" onclick="downloadExcel('create-table')">
+                                &#128229; Download Practice File
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 2: Table Styles and Formatting -->
+                <div class="module-card" id="module-2">
+                    <div class="module-header" onclick="toggleModule('module-2')">
+                        <div class="module-info">
+                            <span class="module-number">2</span>
+                            <div>
+                                <h3 class="module-title">Table Styles and Formatting</h3>
+                                <p class="module-subtitle">Customize your table's appearance with built-in styles</p>
+                            </div>
+                        </div>
+                        <span class="module-toggle">&#9660;</span>
+                    </div>
+                    <div class="module-content">
+                        <span class="table-type-badge badge-basic">Basic Table</span>
+                        <p style="margin-top: 15px;">Excel provides dozens of pre-built table styles and formatting options. You can quickly change the entire look of your table or customize specific elements like headers, totals, and banded rows.</p>
+
+                        <div class="steps-container">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <div class="step-content">
+                                    <h4>Access Table Styles</h4>
+                                    <p>Click anywhere in your table to show the Table Design tab (or Table tab in older Excel versions). The Table Styles gallery shows all available styles organized by Light, Medium, and Dark themes.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <div class="step-content">
+                                    <h4>Preview and Apply Styles</h4>
+                                    <p>Hover over any style to preview it on your table. Click to apply the style. Use the dropdown arrow to see more options and access "New Table Style" to create custom styles.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <div class="step-content">
+                                    <h4>Toggle Table Elements</h4>
+                                    <p>In the Table Style Options group, check or uncheck boxes to toggle: Header Row, Total Row, Banded Rows, First Column, Last Column, Banded Columns, and Filter Button.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">4</span>
+                                <div class="step-content">
+                                    <h4>Add a Total Row</h4>
+                                    <p>Check "Total Row" to add a summary row at the bottom. Click any cell in the Total Row to see a dropdown with functions like SUM, AVERAGE, COUNT, MIN, MAX, and more.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Excel Demo -->
+                        <div class="excel-demo">
+                            <div class="excel-titlebar">
+                                <div class="dots">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                                <span class="title">TableStyles.xlsx</span>
+                            </div>
+                            <div class="excel-ribbon">
+                                <span class="ribbon-tab">Home</span>
+                                <span class="ribbon-tab">Insert</span>
+                                <span class="ribbon-tab active">Table Design</span>
+                            </div>
+                            <div class="excel-formula-bar">
+                                <span class="name-box">D6</span>
+                                <span class="fx">fx</span>
+                                <span class="formula-input">=SUBTOTAL(109,[Sales])</span>
+                            </div>
+                            <div class="excel-table-container">
+                                <table class="excel-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="row-num"></th>
+                                            <th class="col-header">A</th>
+                                            <th class="col-header">B</th>
+                                            <th class="col-header">C</th>
+                                            <th class="col-header">D</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="row-num">1</td>
+                                            <td style="background: #70AD47; color: white; font-weight: bold;">Region &#9660;</td>
+                                            <td style="background: #70AD47; color: white; font-weight: bold;">Q1 &#9660;</td>
+                                            <td style="background: #70AD47; color: white; font-weight: bold;">Q2 &#9660;</td>
+                                            <td style="background: #70AD47; color: white; font-weight: bold;">Sales &#9660;</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">2</td>
+                                            <td style="background: #E2EFDA;">North</td>
+                                            <td style="background: #E2EFDA; text-align: right;">&#163;12,500</td>
+                                            <td style="background: #E2EFDA; text-align: right;">&#163;14,200</td>
+                                            <td style="background: #E2EFDA; text-align: right;">&#163;26,700</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">3</td>
+                                            <td>South</td>
+                                            <td style="text-align: right;">&#163;9,800</td>
+                                            <td style="text-align: right;">&#163;11,400</td>
+                                            <td style="text-align: right;">&#163;21,200</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">4</td>
+                                            <td style="background: #E2EFDA;">East</td>
+                                            <td style="background: #E2EFDA; text-align: right;">&#163;15,300</td>
+                                            <td style="background: #E2EFDA; text-align: right;">&#163;16,800</td>
+                                            <td style="background: #E2EFDA; text-align: right;">&#163;32,100</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">5</td>
+                                            <td>West</td>
+                                            <td style="text-align: right;">&#163;8,200</td>
+                                            <td style="text-align: right;">&#163;9,100</td>
+                                            <td style="text-align: right;">&#163;17,300</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">6</td>
+                                            <td style="background: #70AD47; color: white; font-weight: bold;">Total</td>
+                                            <td style="background: #70AD47; color: white; font-weight: bold;"></td>
+                                            <td style="background: #70AD47; color: white; font-weight: bold;"></td>
+                                            <td style="background: #70AD47; color: white; font-weight: bold; text-align: right;" class="selected">&#163;97,300</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="excel-caption">Green table style with banded rows and a Total Row showing the sum of Sales column.</div>
+                        </div>
+
+                        <div class="tips-box">
+                            <h4>&#128161; Pro Tip</h4>
+                            <p>The Total Row uses the SUBTOTAL function which automatically ignores hidden (filtered) rows. This means your totals will always reflect only the visible data!</p>
+                        </div>
+
+                        <div class="module-actions">
+                            <button class="btn btn-download" onclick="downloadExcel('table-styles')">
+                                &#128229; Download Practice File
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 3: Filtering and Sorting Tables -->
+                <div class="module-card" id="module-3">
+                    <div class="module-header" onclick="toggleModule('module-3')">
+                        <div class="module-info">
+                            <span class="module-number">3</span>
+                            <div>
+                                <h3 class="module-title">Filtering and Sorting Tables</h3>
+                                <p class="module-subtitle">Quickly find and organize your data</p>
+                            </div>
+                        </div>
+                        <span class="module-toggle">&#9660;</span>
+                    </div>
+                    <div class="module-content">
+                        <span class="table-type-badge badge-basic">Basic Table</span>
+                        <p style="margin-top: 15px;">Excel Tables come with built-in filter dropdowns on every column header. Use these to filter data by specific values, conditions, or search terms, and to sort your data in various ways.</p>
+
+                        <div class="steps-container">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <div class="step-content">
+                                    <h4>Open the Filter Menu</h4>
+                                    <p>Click the dropdown arrow (&#9660;) in any column header. The filter menu shows all unique values in that column, plus sorting and filter options.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <div class="step-content">
+                                    <h4>Sort Your Data</h4>
+                                    <p>At the top of the filter menu, choose "Sort A to Z" (ascending), "Sort Z to A" (descending), or "Sort by Color" if you've applied cell colors. You can also click the sort buttons on the Data tab.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <div class="step-content">
+                                    <h4>Filter by Values</h4>
+                                    <p>Uncheck "Select All" then check only the values you want to see. Use the search box to quickly find specific values in columns with many entries.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">4</span>
+                                <div class="step-content">
+                                    <h4>Use Advanced Filters</h4>
+                                    <p>Click "Number Filters" or "Text Filters" for conditions like "Greater Than", "Contains", "Begins With", etc. Use "Date Filters" for date columns to filter by period, month, or custom date ranges.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">5</span>
+                                <div class="step-content">
+                                    <h4>Clear Filters</h4>
+                                    <p>To remove a filter from one column, open its filter menu and click "Clear Filter". To clear all filters at once, go to Data tab > Clear or press Ctrl+Shift+L twice (toggles filters off then on).</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Excel Demo -->
+                        <div class="excel-demo">
+                            <div class="excel-titlebar">
+                                <div class="dots">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                                <span class="title">FilterSort.xlsx</span>
+                            </div>
+                            <div class="excel-ribbon">
+                                <span class="ribbon-tab">Home</span>
+                                <span class="ribbon-tab active">Data</span>
+                                <span class="ribbon-tab">Table Design</span>
+                            </div>
+                            <div class="excel-formula-bar">
+                                <span class="name-box">B1</span>
+                                <span class="fx">fx</span>
+                                <span class="formula-input">Department</span>
+                            </div>
+                            <div class="excel-table-container">
+                                <table class="excel-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="row-num"></th>
+                                            <th class="col-header">A</th>
+                                            <th class="col-header">B</th>
+                                            <th class="col-header">C</th>
+                                            <th class="col-header">D</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="row-num">1</td>
+                                            <td style="background: #5B9BD5; color: white; font-weight: bold;">Employee &#9660;</td>
+                                            <td style="background: #5B9BD5; color: white; font-weight: bold;" class="selected">Department &#9661;</td>
+                                            <td style="background: #5B9BD5; color: white; font-weight: bold;">Salary &#9660;</td>
+                                            <td style="background: #5B9BD5; color: white; font-weight: bold;">Start Date &#9660;</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">2</td>
+                                            <td style="background: #DEEBF7;">Alice Smith</td>
+                                            <td style="background: #DEEBF7;">Sales</td>
+                                            <td style="background: #DEEBF7; text-align: right;">&#163;45,000</td>
+                                            <td style="background: #DEEBF7;">15/03/2021</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">5</td>
+                                            <td>David Lee</td>
+                                            <td>Sales</td>
+                                            <td style="text-align: right;">&#163;52,000</td>
+                                            <td>08/11/2019</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">8</td>
+                                            <td style="background: #DEEBF7;">Grace Chen</td>
+                                            <td style="background: #DEEBF7;">Sales</td>
+                                            <td style="background: #DEEBF7; text-align: right;">&#163;48,500</td>
+                                            <td style="background: #DEEBF7;">22/06/2022</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="excel-caption">Table filtered to show only "Sales" department. Notice the funnel icon (&#9661;) on the filtered column and the non-sequential row numbers.</div>
+                        </div>
+
+                        <div class="tips-box">
+                            <h4>&#128161; Pro Tip</h4>
+                            <p>Use <strong>Ctrl+Shift+L</strong> to quickly toggle filters on/off for any data range. When copying filtered data, only visible rows are copied - hidden rows are automatically excluded!</p>
+                        </div>
+
+                        <div class="module-actions">
+                            <button class="btn btn-download" onclick="downloadExcel('filter-sort')">
+                                &#128229; Download Practice File
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 4: Structured References -->
+                <div class="module-card" id="module-4">
+                    <div class="module-header" onclick="toggleModule('module-4')">
+                        <div class="module-info">
+                            <span class="module-number">4</span>
+                            <div>
+                                <h3 class="module-title">Structured References</h3>
+                                <p class="module-subtitle">Use table and column names in formulas</p>
+                            </div>
+                        </div>
+                        <span class="module-toggle">&#9660;</span>
+                    </div>
+                    <div class="module-content">
+                        <span class="table-type-badge badge-advanced">Advanced</span>
+                        <p style="margin-top: 15px;">Structured references let you use table and column names instead of cell addresses in formulas. This makes formulas more readable and they automatically adjust as your table grows.</p>
+
+                        <div class="steps-container">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <div class="step-content">
+                                    <h4>Basic Column Reference</h4>
+                                    <p>Reference a column using: <code>=SUM(TableName[ColumnName])</code>. For example, <code>=SUM(Sales[Amount])</code> sums all values in the Amount column of the Sales table.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <div class="step-content">
+                                    <h4>Reference the Current Row</h4>
+                                    <p>Inside a table, use <code>[@ColumnName]</code> to reference the current row. For example: <code>=[@Price]*[@Quantity]</code> multiplies Price and Quantity from the same row.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <div class="step-content">
+                                    <h4>Special Item Specifiers</h4>
+                                    <p>Use special keywords: <code>[#All]</code> = entire table, <code>[#Data]</code> = data rows only, <code>[#Headers]</code> = header row, <code>[#Totals]</code> = total row, <code>[#This Row]</code> = current row.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">4</span>
+                                <div class="step-content">
+                                    <h4>Reference Multiple Columns</h4>
+                                    <p>Use a colon between column names to reference a range: <code>=SUM(Table1[[Jan]:[Mar]])</code> sums all values from January through March columns.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Excel Demo -->
+                        <div class="excel-demo">
+                            <div class="excel-titlebar">
+                                <div class="dots">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                                <span class="title">StructuredRefs.xlsx</span>
+                            </div>
+                            <div class="excel-ribbon">
+                                <span class="ribbon-tab active">Home</span>
+                                <span class="ribbon-tab">Insert</span>
+                                <span class="ribbon-tab">Formulas</span>
+                            </div>
+                            <div class="excel-formula-bar">
+                                <span class="name-box">E2</span>
+                                <span class="fx">fx</span>
+                                <span class="formula-input">=[@Price]*[@Qty]</span>
+                            </div>
+                            <div class="excel-table-container">
+                                <table class="excel-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="row-num"></th>
+                                            <th class="col-header">A</th>
+                                            <th class="col-header">B</th>
+                                            <th class="col-header">C</th>
+                                            <th class="col-header">D</th>
+                                            <th class="col-header">E</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="row-num">1</td>
+                                            <td style="background: #ED7D31; color: white; font-weight: bold;">Item</td>
+                                            <td style="background: #ED7D31; color: white; font-weight: bold;">Category</td>
+                                            <td style="background: #ED7D31; color: white; font-weight: bold;">Price</td>
+                                            <td style="background: #ED7D31; color: white; font-weight: bold;">Qty</td>
+                                            <td style="background: #ED7D31; color: white; font-weight: bold;">Total</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">2</td>
+                                            <td style="background: #FCE4D6;">Widget A</td>
+                                            <td style="background: #FCE4D6;">Hardware</td>
+                                            <td style="background: #FCE4D6; text-align: right;">&#163;25.00</td>
+                                            <td style="background: #FCE4D6; text-align: right;">10</td>
+                                            <td style="background: #FCE4D6; text-align: right;" class="selected">&#163;250.00</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">3</td>
+                                            <td>Widget B</td>
+                                            <td>Software</td>
+                                            <td style="text-align: right;">&#163;99.00</td>
+                                            <td style="text-align: right;">5</td>
+                                            <td style="text-align: right;">&#163;495.00</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">4</td>
+                                            <td style="background: #FCE4D6;">Widget C</td>
+                                            <td style="background: #FCE4D6;">Hardware</td>
+                                            <td style="background: #FCE4D6; text-align: right;">&#163;15.50</td>
+                                            <td style="background: #FCE4D6; text-align: right;">20</td>
+                                            <td style="background: #FCE4D6; text-align: right;">&#163;310.00</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="excel-caption">The Total column uses =[@Price]*[@Qty] - a structured reference formula that automatically calculates for each row.</div>
+                        </div>
+
+                        <div class="tips-box">
+                            <h4>&#128161; Pro Tip</h4>
+                            <p>When typing formulas inside a table, Excel automatically suggests column names as you type. Press Tab to accept the suggestion and use autocomplete for faster formula entry!</p>
+                        </div>
+
+                        <div class="module-actions">
+                            <button class="btn btn-download" onclick="downloadExcel('structured-refs')">
+                                &#128229; Download Practice File
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 5: Creating PivotTables -->
+                <div class="module-card" id="module-5">
+                    <div class="module-header" onclick="toggleModule('module-5')">
+                        <div class="module-info">
+                            <span class="module-number">5</span>
+                            <div>
+                                <h3 class="module-title">Creating PivotTables</h3>
+                                <p class="module-subtitle">Summarize and analyze large datasets with ease</p>
+                            </div>
+                        </div>
+                        <span class="module-toggle">&#9660;</span>
+                    </div>
+                    <div class="module-content">
+                        <span class="table-type-badge badge-pivot">PivotTable</span>
+                        <p style="margin-top: 15px;">PivotTables are one of Excel's most powerful features for data analysis. They allow you to quickly summarize, group, and analyze large amounts of data by simply dragging fields around.</p>
+
+                        <div class="steps-container">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <div class="step-content">
+                                    <h4>Select Your Data Source</h4>
+                                    <p>Click anywhere in your data range or Excel Table. Your data should have clear headers in the first row - these become your field names in the PivotTable.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <div class="step-content">
+                                    <h4>Insert the PivotTable</h4>
+                                    <p>Go to Insert tab > PivotTable, or press <strong>Alt+N+V</strong>. Choose whether to place it on a new worksheet (recommended for beginners) or an existing location.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <div class="step-content">
+                                    <h4>Add Fields to Areas</h4>
+                                    <p>The PivotTable Fields pane shows all your columns. Drag fields to: <strong>Rows</strong> (categories down the left), <strong>Columns</strong> (categories across the top), <strong>Values</strong> (numbers to summarize), <strong>Filters</strong> (dropdown filters).</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">4</span>
+                                <div class="step-content">
+                                    <h4>Change Value Calculations</h4>
+                                    <p>By default, numbers are summed. Click the dropdown on a field in Values area > "Value Field Settings" to change to Average, Count, Max, Min, etc.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">5</span>
+                                <div class="step-content">
+                                    <h4>Refresh Your Data</h4>
+                                    <p>PivotTables don't update automatically. After changing source data, right-click the PivotTable > Refresh, or press <strong>Alt+F5</strong>.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Excel Demo -->
+                        <div class="excel-demo">
+                            <div class="excel-titlebar">
+                                <div class="dots">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                                <span class="title">PivotTable.xlsx</span>
+                            </div>
+                            <div class="excel-ribbon">
+                                <span class="ribbon-tab">Home</span>
+                                <span class="ribbon-tab">Insert</span>
+                                <span class="ribbon-tab active">PivotTable Analyze</span>
+                            </div>
+                            <div class="excel-formula-bar">
+                                <span class="name-box">A3</span>
+                                <span class="fx">fx</span>
+                                <span class="formula-input"></span>
+                            </div>
+                            <div class="excel-table-container">
+                                <table class="excel-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="row-num"></th>
+                                            <th class="col-header">A</th>
+                                            <th class="col-header">B</th>
+                                            <th class="col-header">C</th>
+                                            <th class="col-header">D</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="row-num">1</td>
+                                            <td colspan="4" style="background: #F3F3F3;"></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">2</td>
+                                            <td style="background: #F3F3F3;"></td>
+                                            <td style="background: #E2EFDA; font-weight: bold; text-align: center;">Q1</td>
+                                            <td style="background: #E2EFDA; font-weight: bold; text-align: center;">Q2</td>
+                                            <td style="background: #E2EFDA; font-weight: bold; text-align: center;">Grand Total</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">3</td>
+                                            <td style="background: #E2EFDA; font-weight: bold;" class="selected">Electronics</td>
+                                            <td style="text-align: right;">&#163;45,200</td>
+                                            <td style="text-align: right;">&#163;52,800</td>
+                                            <td style="text-align: right; font-weight: bold;">&#163;98,000</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">4</td>
+                                            <td style="background: #E2EFDA; font-weight: bold;">Furniture</td>
+                                            <td style="text-align: right;">&#163;23,100</td>
+                                            <td style="text-align: right;">&#163;28,400</td>
+                                            <td style="text-align: right; font-weight: bold;">&#163;51,500</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">5</td>
+                                            <td style="background: #E2EFDA; font-weight: bold;">Clothing</td>
+                                            <td style="text-align: right;">&#163;18,600</td>
+                                            <td style="text-align: right;">&#163;21,300</td>
+                                            <td style="text-align: right; font-weight: bold;">&#163;39,900</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">6</td>
+                                            <td style="background: #E2EFDA; font-weight: bold;">Grand Total</td>
+                                            <td style="text-align: right; font-weight: bold;">&#163;86,900</td>
+                                            <td style="text-align: right; font-weight: bold;">&#163;102,500</td>
+                                            <td style="text-align: right; font-weight: bold; background: #C6E0B4;">&#163;189,400</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="excel-caption">PivotTable showing Sales by Category (rows) and Quarter (columns) with automatic totals.</div>
+                        </div>
+
+                        <div class="tips-box">
+                            <h4>&#128161; Pro Tip</h4>
+                            <p>Double-click any value cell in a PivotTable to "drill down" and see all the individual records that make up that number. Excel creates a new sheet with the detailed data!</p>
+                        </div>
+
+                        <div class="module-actions">
+                            <button class="btn btn-download" onclick="downloadExcel('pivottable-basic')">
+                                &#128229; Download Practice File
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 6: PivotTable Analysis -->
+                <div class="module-card" id="module-6">
+                    <div class="module-header" onclick="toggleModule('module-6')">
+                        <div class="module-info">
+                            <span class="module-number">6</span>
+                            <div>
+                                <h3 class="module-title">PivotTable Analysis Techniques</h3>
+                                <p class="module-subtitle">Group, filter, and calculate with PivotTables</p>
+                            </div>
+                        </div>
+                        <span class="module-toggle">&#9660;</span>
+                    </div>
+                    <div class="module-content">
+                        <span class="table-type-badge badge-pivot">PivotTable</span>
+                        <p style="margin-top: 15px;">Take your PivotTable skills further with grouping, slicers, calculated fields, and percentage calculations. These techniques help you uncover deeper insights in your data.</p>
+
+                        <div class="steps-container">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <div class="step-content">
+                                    <h4>Group Dates Automatically</h4>
+                                    <p>Right-click any date in your PivotTable > Group. Excel can automatically group dates by Years, Quarters, Months, Days, etc. Select multiple groupings to create hierarchies.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <div class="step-content">
+                                    <h4>Add Slicers for Easy Filtering</h4>
+                                    <p>Click in the PivotTable, then go to PivotTable Analyze > Insert Slicer. Select fields to create visual filter buttons. Slicers make filtering intuitive and can control multiple PivotTables.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <div class="step-content">
+                                    <h4>Show Values As Percentages</h4>
+                                    <p>Right-click a value > Show Values As. Choose "% of Grand Total", "% of Column Total", "% of Row Total", or "% of Parent" to see proportions instead of raw numbers.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">4</span>
+                                <div class="step-content">
+                                    <h4>Add Calculated Fields</h4>
+                                    <p>Go to PivotTable Analyze > Fields, Items & Sets > Calculated Field. Create new fields using formulas based on existing fields, like Profit = Revenue - Cost.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">5</span>
+                                <div class="step-content">
+                                    <h4>Sort and Filter Within PivotTables</h4>
+                                    <p>Click the dropdown arrows on Row or Column labels to sort or filter. Use "More Sort Options" for custom sorts, or filter by values like "Top 10" items.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Excel Demo -->
+                        <div class="excel-demo">
+                            <div class="excel-titlebar">
+                                <div class="dots">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                                <span class="title">PivotAnalysis.xlsx</span>
+                            </div>
+                            <div class="excel-ribbon">
+                                <span class="ribbon-tab">Home</span>
+                                <span class="ribbon-tab active">PivotTable Analyze</span>
+                                <span class="ribbon-tab">Design</span>
+                            </div>
+                            <div class="excel-formula-bar">
+                                <span class="name-box">B4</span>
+                                <span class="fx">fx</span>
+                                <span class="formula-input"></span>
+                            </div>
+                            <div class="excel-table-container">
+                                <table class="excel-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="row-num"></th>
+                                            <th class="col-header">A</th>
+                                            <th class="col-header">B</th>
+                                            <th class="col-header">C</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="row-num">1</td>
+                                            <td style="background: #F3F3F3; font-weight: bold;">Region &#9660;</td>
+                                            <td style="background: #F3F3F3; font-weight: bold;">Sum of Sales</td>
+                                            <td style="background: #F3F3F3; font-weight: bold;">% of Total</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">2</td>
+                                            <td style="background: #BDD7EE;">&#9660; 2024</td>
+                                            <td style="text-align: right;">&#163;245,000</td>
+                                            <td style="text-align: right;">100.00%</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">3</td>
+                                            <td style="padding-left: 20px;">&#9660; Q1</td>
+                                            <td style="text-align: right;">&#163;58,200</td>
+                                            <td style="text-align: right;">23.76%</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">4</td>
+                                            <td style="padding-left: 40px;" class="selected">January</td>
+                                            <td style="text-align: right;">&#163;18,500</td>
+                                            <td style="text-align: right;">7.55%</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">5</td>
+                                            <td style="padding-left: 40px;">February</td>
+                                            <td style="text-align: right;">&#163;19,200</td>
+                                            <td style="text-align: right;">7.84%</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">6</td>
+                                            <td style="padding-left: 40px;">March</td>
+                                            <td style="text-align: right;">&#163;20,500</td>
+                                            <td style="text-align: right;">8.37%</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="excel-caption">PivotTable with dates grouped by Year > Quarter > Month, showing both values and percentage of total.</div>
+                        </div>
+
+                        <div class="tips-box">
+                            <h4>&#128161; Pro Tip</h4>
+                            <p>Connect multiple PivotTables to a single slicer! Right-click the slicer > Report Connections and check all the PivotTables you want it to filter. One click filters everything!</p>
+                        </div>
+
+                        <div class="module-actions">
+                            <button class="btn btn-download" onclick="downloadExcel('pivot-analysis')">
+                                &#128229; Download Practice File
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section class="quiz-section" id="quiz">
+        <div class="container">
+            <div class="quiz-container">
+                <div class="quiz-card">
+                    <div class="quiz-header">
+                        <h2>Tables Quiz</h2>
+                        <p class="quiz-progress">Test your knowledge</p>
+                        <div class="quiz-progress-bar">
+                            <div class="quiz-progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="quiz-body" id="quiz-content">
+                        <!-- Quiz Start Screen -->
+                        <div class="quiz-start" id="quiz-start">
+                            <h3>Ready to Test Your Knowledge?</h3>
+                            <p>Take this quiz to see how well you've learned Excel Tables and PivotTables.</p>
+                            <div class="quiz-info">
+                                <div class="quiz-info-item">
+                                    <span class="number">20</span>
+                                    <span class="label">Questions</span>
+                                </div>
+                                <div class="quiz-info-item">
+                                    <span class="number">&#8734;</span>
+                                    <span class="label">Attempts</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" onclick="startQuiz('tables')">Start Quiz</button>
+                        </div>
+                        <!-- Quiz questions will be dynamically inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Continue Your Excel Journey</h2>
+                <p class="cta-text">Explore more Excel features with our skill-level tutorials.</p>
+                <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                    <a href="intermediate.html" class="btn btn-primary btn-large">Intermediate Course</a>
+                    <a href="advanced.html" class="btn btn-secondary btn-large">Advanced Course</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="../images/logo.jpg" alt="Proximo Group" style="height: 40px;">
+                </div>
+                <p class="footer-text">Learn Microsoft Excel from beginner to advanced with free tutorials and practice files.</p>
+                <div class="footer-links">
+                    <a href="beginner.html">Beginner</a>
+                    <a href="intermediate.html">Intermediate</a>
+                    <a href="advanced.html">Advanced</a>
+                    <a href="tables.html">Tables</a>
+                    <a href="videos.html">Videos</a>
+                    <a href="shortcuts.html">Shortcuts</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/quiz.js"></script>
+    <script src="../js/excel-generator.js"></script>
+    <script src="../js/pdf-generator.js"></script>
+</body>
+</html>

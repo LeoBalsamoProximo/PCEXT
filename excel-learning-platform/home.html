@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel Mastery - Learn Microsoft Excel from Beginner to Advanced</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="home.html" class="nav-logo">
+                <img src="images/logo.jpg" alt="CVS Complete Vehicle Support">
+            </a>
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <span class="hamburger"></span>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="home.html" class="nav-link active">Home</a></li>
+                <li><a href="pages/beginner.html" class="nav-link">Beginner</a></li>
+                <li><a href="pages/intermediate.html" class="nav-link">Intermediate</a></li>
+                <li><a href="pages/advanced.html" class="nav-link">Advanced</a></li>
+                <li><a href="pages/tables.html" class="nav-link">Tables</a></li>
+                <li><a href="pages/videos.html" class="nav-link">Videos</a></li>
+                <li><a href="pages/shortcuts.html" class="nav-link">Shortcuts</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">Master Microsoft Excel</h1>
+                <p class="hero-subtitle">From complete beginner to advanced user. Learn with step-by-step tutorials, interactive examples, and downloadable practice files.</p>
+                <div class="hero-buttons">
+                    <a href="#levels" class="btn btn-primary">Start Learning</a>
+                    <a href="pages/beginner.html" class="btn btn-secondary">Beginner Guide</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">30</span>
+                        <span class="stat-label">Tutorials</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">5</span>
+                        <span class="stat-label">Modules</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">30</span>
+                        <span class="stat-label">Practice Files</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="excel-mock-preview">
+                    <div class="mock-titlebar">
+                        <span class="mock-dot red"></span>
+                        <span class="mock-dot yellow"></span>
+                        <span class="mock-dot green"></span>
+                        <span class="mock-title">Sample.xlsx</span>
+                    </div>
+                    <div class="mock-formula-bar">
+                        <span class="cell-ref">B2</span>
+                        <span class="formula">=SUM(B2:B5)</span>
+                    </div>
+                    <table class="excel-preview-table">
+                        <thead>
+                            <tr>
+                                <th class="row-header"></th>
+                                <th>A</th>
+                                <th>B</th>
+                                <th>C</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="row-header">1</td>
+                                <td>Product</td>
+                                <td>Sales</td>
+                                <td>Region</td>
+                            </tr>
+                            <tr>
+                                <td class="row-header">2</td>
+                                <td>Widget A</td>
+                                <td class="highlight-cell">£1,200</td>
+                                <td>North</td>
+                            </tr>
+                            <tr>
+                                <td class="row-header">3</td>
+                                <td>Widget B</td>
+                                <td>£850</td>
+                                <td>South</td>
+                            </tr>
+                            <tr>
+                                <td class="row-header">4</td>
+                                <td>Widget C</td>
+                                <td>£2,100</td>
+                                <td>East</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Search Section -->
+    <section class="search-section" style="background: var(--color-white); padding: var(--spacing-xl) 0; border-bottom: 1px solid var(--color-border);">
+        <div class="container">
+            <div style="max-width: 600px; margin: 0 auto; text-align: center;">
+                <h2 style="font-size: var(--font-size-xl); margin-bottom: var(--spacing-sm); color: var(--color-text);">Find What You Need</h2>
+                <p style="color: var(--color-text-light); margin-bottom: var(--spacing-lg);">Search for any Excel skill or feature to find the right learning path</p>
+                <div style="position: relative;">
+                    <input
+                        type="text"
+                        id="skill-search"
+                        placeholder="e.g., VLOOKUP, formatting, pivot tables, SUM..."
+                        oninput="searchSkills()"
+                        style="width: 100%; padding: var(--spacing-md) var(--spacing-lg); padding-left: 50px; font-size: var(--font-size-base); border: 2px solid var(--color-border); border-radius: var(--radius-lg); outline: none; transition: border-color 0.2s;"
+                        onfocus="this.style.borderColor='var(--color-primary)'"
+                        onblur="this.style.borderColor='var(--color-border)'"
+                    >
+                    <span style="position: absolute; left: 18px; top: 50%; transform: translateY(-50%); font-size: 20px;">🔍</span>
+                </div>
+                <div id="search-results" style="margin-top: var(--spacing-lg); text-align: left;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Difficulty Levels Section -->
+    <section id="levels" class="levels-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Choose Your Learning Path</h2>
+                <p class="section-subtitle">Select your skill level and start mastering Excel today</p>
+            </div>
+
+            <div class="levels-grid">
+                <!-- Beginner Card -->
+                <div class="level-card beginner">
+                    <div class="level-badge">Beginner</div>
+                    <div class="level-icon">🌱</div>
+                    <h3 class="level-title">Getting Started</h3>
+                    <p class="level-description">Learn the fundamentals of Excel including basic formatting, navigation, and essential features.</p>
+                    <ul class="level-topics">
+                        <li>Basic Formatting & Cell Formats</li>
+                        <li>Navigation & Selection</li>
+                        <li>Copy, Paste Special & Find</li>
+                        <li>Printing & Page Setup</li>
+                    </ul>
+                    <div class="level-meta">
+                        <span class="module-count">8 Modules</span>
+                        <span class="quiz-indicator">+ Quiz</span>
+                    </div>
+                    <a href="pages/beginner.html" class="btn btn-level">Start Beginner Course</a>
+                </div>
+
+                <!-- Intermediate Card -->
+                <div class="level-card intermediate">
+                    <div class="level-badge">Intermediate</div>
+                    <div class="level-icon">📈</div>
+                    <h3 class="level-title">Building Skills</h3>
+                    <p class="level-description">Master essential formulas, data validation, and conditional formatting to work more efficiently.</p>
+                    <ul class="level-topics">
+                        <li>SUM, AVERAGE & COUNT</li>
+                        <li>IF & SUMIF Functions</li>
+                        <li>Data Validation</li>
+                        <li>Conditional Formatting</li>
+                    </ul>
+                    <div class="level-meta">
+                        <span class="module-count">8 Modules</span>
+                        <span class="quiz-indicator">+ Quiz</span>
+                    </div>
+                    <a href="pages/intermediate.html" class="btn btn-level">Start Intermediate Course</a>
+                </div>
+
+                <!-- Advanced Card -->
+                <div class="level-card advanced">
+                    <div class="level-badge">Advanced</div>
+                    <div class="level-icon">🚀</div>
+                    <h3 class="level-title">Expert Level</h3>
+                    <p class="level-description">Learn powerful lookup functions and multi-criteria formulas used by Excel professionals.</p>
+                    <ul class="level-topics">
+                        <li>XLOOKUP & VLOOKUP</li>
+                        <li>INDEX/MATCH</li>
+                        <li>SUMIFS, IFS & AVERAGEIF</li>
+                        <li>Text & Dynamic Arrays</li>
+                    </ul>
+                    <div class="level-meta">
+                        <span class="module-count">8 Modules</span>
+                        <span class="quiz-indicator">+ Quiz</span>
+                    </div>
+                    <a href="pages/advanced.html" class="btn btn-level">Start Advanced Course</a>
+                </div>
+
+                <!-- Tables Card -->
+                <div class="level-card tables">
+                    <div class="level-badge">Tables</div>
+                    <div class="level-icon">📋</div>
+                    <h3 class="level-title">Excel Tables</h3>
+                    <p class="level-description">Master structured tables for better data organisation, filtering, and automatic formula expansion.</p>
+                    <ul class="level-topics">
+                        <li>Creating & Formatting Tables</li>
+                        <li>Sorting & Filtering</li>
+                        <li>Structured References</li>
+                        <li>PivotTables</li>
+                    </ul>
+                    <div class="level-meta">
+                        <span class="module-count">6 Modules</span>
+                        <span class="quiz-indicator">+ Quiz</span>
+                    </div>
+                    <a href="pages/tables.html" class="btn btn-level">Explore Tables</a>
+                </div>
+
+                <!-- Shortcuts Card -->
+                <div class="level-card shortcuts">
+                    <div class="level-badge">Shortcuts</div>
+                    <div class="level-icon">⌨️</div>
+                    <h3 class="level-title">Keyboard Shortcuts</h3>
+                    <p class="level-description">Speed up your workflow with essential keyboard shortcuts that save time every day.</p>
+                    <ul class="level-topics">
+                        <li>Navigation Shortcuts</li>
+                        <li>Selection Shortcuts</li>
+                        <li>Formatting Shortcuts</li>
+                        <li>Formula Shortcuts</li>
+                    </ul>
+                    <div class="level-meta">
+                        <span class="module-count">Quick Reference</span>
+                    </div>
+                    <a href="pages/shortcuts.html" class="btn btn-level">View Shortcuts</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">How You'll Learn</h2>
+                <p class="section-subtitle">Our platform is designed to make learning Excel easy and effective</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📝</div>
+                    <h3 class="feature-title">Step-by-Step Guides</h3>
+                    <p class="feature-description">Clear, detailed instructions walk you through each concept with expandable sections for easy learning.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3 class="feature-title">Visual Examples</h3>
+                    <p class="feature-description">Excel-style mock tables show you exactly what to do, with highlighted cells and formula demonstrations.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📥</div>
+                    <h3 class="feature-title">Practice Files</h3>
+                    <p class="feature-description">Download real Excel files to practice each skill. Files include sample data and instructions.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">✅</div>
+                    <h3 class="feature-title">Knowledge Quizzes</h3>
+                    <p class="feature-description">Test your understanding with quizzes at each level. Get instant feedback and track your progress.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Ready to Become an Excel Expert?</h2>
+                <p class="cta-text">Start with the basics or jump to your skill level. All tutorials are free!</p>
+                <a href="pages/beginner.html" class="btn btn-primary btn-large">Begin Your Journey</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="images/logo.jpg" alt="CVS Complete Vehicle Support" style="height: 40px;">
+                </div>
+                <p class="footer-text">Learn Microsoft Excel from beginner to advanced with free tutorials and practice files.</p>
+                <div class="footer-links">
+                    <a href="pages/beginner.html">Beginner</a>
+                    <a href="pages/intermediate.html">Intermediate</a>
+                    <a href="pages/advanced.html">Advanced</a>
+                    <a href="pages/tables.html">Tables</a>
+                    <a href="pages/videos.html">Videos</a>
+                    <a href="pages/shortcuts.html">Shortcuts</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+        // Skill search data - maps skills/features to learning paths
+        const skillsData = {
+            beginner: {
+                name: 'Beginner',
+                color: '#10B981',
+                link: 'pages/beginner.html',
+                skills: [
+                    'formatting', 'borders', 'alignment', 'merge cells', 'merge & center',
+                    'freeze panes', 'freeze rows', 'freeze columns', 'headers visible',
+                    'fonts', 'colors', 'background color', 'fill color', 'text color', 'font size',
+                    'cell formats', 'number format', 'currency', 'percentage', 'date format',
+                    'navigation', 'selection', 'select cells', 'select rows', 'select columns',
+                    'copy', 'cut', 'paste', 'paste special', 'paste values', 'transpose',
+                    'find', 'replace', 'find and replace', 'search', 'ctrl+f', 'ctrl+h',
+                    'print', 'printing', 'page setup', 'print area', 'page break', 'margins',
+                    'format painter', 'bold', 'italic', 'underline', 'wrap text', 'undo', 'redo'
+                ]
+            },
+            intermediate: {
+                name: 'Intermediate',
+                color: '#F59E0B',
+                link: 'pages/intermediate.html',
+                skills: [
+                    'sum', 'sum function', 'add numbers', 'autosum', 'total',
+                    'average', 'average function', 'mean', 'averagea',
+                    'brackets', 'parentheses', 'order of operations', 'bodmas', 'pemdas',
+                    'sumif', 'conditional sum', 'sum with criteria',
+                    'data validation', 'dropdown', 'dropdown list', 'restrict input', 'list validation',
+                    'conditional formatting', 'highlight cells', 'color scale', 'data bars', 'icon sets',
+                    'if', 'if function', 'if statement', 'logical test', 'conditions',
+                    'count', 'counta', 'countblank', 'countif', 'count numbers', 'count cells',
+                    'and', 'or', 'nested if', 'multiple conditions'
+                ]
+            },
+            advanced: {
+                name: 'Advanced',
+                color: '#8B5CF6',
+                link: 'pages/advanced.html',
+                skills: [
+                    'xlookup', 'lookup', 'search value', 'find value',
+                    'sumifs', 'multiple criteria sum', 'multi-criteria',
+                    'ifs', 'multiple conditions', 'replace nested if',
+                    'averageif', 'averageifs', 'conditional average',
+                    'vlookup', 'vertical lookup', 'lookup table',
+                    'index', 'match', 'index match', 'index/match', 'flexible lookup',
+                    'text functions', 'left', 'right', 'mid', 'len', 'trim', 'concat', 'textjoin', 'concatenate',
+                    'dynamic arrays', 'filter', 'sort', 'unique', 'spill', 'array formula',
+                    'maxifs', 'minifs', 'countifs'
+                ]
+            },
+            tables: {
+                name: 'Tables',
+                color: '#0EA5E9',
+                link: 'pages/tables.html',
+                skills: [
+                    'table', 'excel table', 'create table', 'ctrl+t', 'convert to table',
+                    'table styles', 'banded rows', 'banded columns', 'table formatting',
+                    'filter', 'sort', 'sorting', 'filtering', 'auto filter',
+                    'structured reference', 'table reference', 'column reference', '@',
+                    'pivot table', 'pivottable', 'pivot', 'summarize data', 'data analysis',
+                    'pivot chart', 'slicer', 'slicers', 'visual filter',
+                    'total row', 'subtotal', 'table totals',
+                    'refresh', 'refresh pivot', 'update pivot'
+                ]
+            },
+            shortcuts: {
+                name: 'Shortcuts',
+                color: '#EC4899',
+                link: 'pages/shortcuts.html',
+                skills: [
+                    'keyboard shortcut', 'shortcut', 'hotkey', 'key combination',
+                    'ctrl+c', 'ctrl+v', 'ctrl+x', 'ctrl+z', 'ctrl+y',
+                    'ctrl+s', 'ctrl+p', 'ctrl+f', 'ctrl+h', 'ctrl+g',
+                    'ctrl+home', 'ctrl+end', 'ctrl+arrow',
+                    'ctrl+shift', 'alt+enter', 'f2', 'f4', 'f5',
+                    'ctrl+1', 'ctrl+b', 'ctrl+i', 'ctrl+u',
+                    'alt+=', 'autosum shortcut', 'quick keys', 'speed up'
+                ]
+            }
+        };
+
+        function searchSkills() {
+            const searchTerm = document.getElementById('skill-search').value.toLowerCase().trim();
+            const resultsContainer = document.getElementById('search-results');
+
+            if (searchTerm.length < 2) {
+                resultsContainer.innerHTML = '';
+                return;
+            }
+
+            const matches = [];
+
+            // Search through all learning paths
+            for (const [key, path] of Object.entries(skillsData)) {
+                const matchedSkills = path.skills.filter(skill =>
+                    skill.includes(searchTerm) || searchTerm.includes(skill)
+                );
+
+                if (matchedSkills.length > 0) {
+                    matches.push({
+                        key: key,
+                        name: path.name,
+                        color: path.color,
+                        link: path.link,
+                        matchCount: matchedSkills.length,
+                        examples: matchedSkills.slice(0, 3)
+                    });
+                }
+            }
+
+            // Display results
+            if (matches.length > 0) {
+                resultsContainer.innerHTML = `
+                    <p style="font-weight: 600; margin-bottom: var(--spacing-md); color: var(--color-text);">
+                        Found in ${matches.length} learning path${matches.length > 1 ? 's' : ''}:
+                    </p>
+                    <div style="display: flex; flex-wrap: wrap; gap: var(--spacing-md);">
+                        ${matches.map(match => `
+                            <a href="${match.link}" style="
+                                display: flex;
+                                align-items: center;
+                                gap: var(--spacing-sm);
+                                padding: var(--spacing-md) var(--spacing-lg);
+                                background: ${match.color}15;
+                                border: 2px solid ${match.color};
+                                border-radius: var(--radius-lg);
+                                text-decoration: none;
+                                color: var(--color-text);
+                                transition: all 0.2s;
+                            " onmouseover="this.style.background='${match.color}25'" onmouseout="this.style.background='${match.color}15'">
+                                <span style="
+                                    width: 10px;
+                                    height: 10px;
+                                    background: ${match.color};
+                                    border-radius: 50%;
+                                "></span>
+                                <span style="font-weight: 600;">${match.name}</span>
+                                <span style="color: var(--color-text-light); font-size: var(--font-size-sm);">→</span>
+                            </a>
+                        `).join('')}
+                    </div>
+                `;
+            } else {
+                resultsContainer.innerHTML = `
+                    <p style="color: var(--color-text-light); text-align: center; padding: var(--spacing-md);">
+                        No matching skills found. Try searching for terms like "VLOOKUP", "formatting", or "pivot table".
+                    </p>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beginner Excel Tutorials - Excel Mastery</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../home.html" class="nav-logo">
+                <img src="../images/logo.jpg" alt="CVS Complete Vehicle Support">
+            </a>
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <span class="hamburger"></span>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="../home.html" class="nav-link">Home</a></li>
+                <li><a href="beginner.html" class="nav-link active">Beginner</a></li>
+                <li><a href="intermediate.html" class="nav-link">Intermediate</a></li>
+                <li><a href="advanced.html" class="nav-link">Advanced</a></li>
+                <li><a href="tables.html" class="nav-link">Tables</a></li>
+                <li><a href="videos.html" class="nav-link">Videos</a></li>
+                <li><a href="shortcuts.html" class="nav-link">Shortcuts</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <span class="level-badge" style="background: var(--color-beginner-light); color: var(--color-beginner);">Beginner</span>
+            <h1 class="page-title">Getting Started with Excel</h1>
+            <p class="page-description">Learn the fundamentals of Microsoft Excel including basic formatting, navigation, and essential features that every user should know.</p>
+            <button class="btn btn-download" onclick="generatePDF('beginner')" style="margin-top: 1rem;">
+                📄 Download Reference Guide (PDF)
+            </button>
+        </div>
+    </header>
+
+    <!-- Modules Section -->
+    <section class="modules-section">
+        <div class="container">
+            <div class="modules-container">
+
+                <!-- Module 1: Basic Formatting -->
+                <div class="module-card" id="module-1">
+                    <div class="module-header" onclick="toggleModule('module-1')">
+                        <div class="module-info">
+                            <span class="module-number">1</span>
+                            <div>
+                                <h3 class="module-title">Basic Formatting</h3>
+                                <p class="module-subtitle">Learn borders, alignment, and how to merge cells</p>
+                            </div>
+                        </div>
+                        <span class="module-toggle">▼</span>
+                    </div>
+                    <div class="module-content">
+                        <p>Formatting is essential for making your spreadsheets readable and professional. In this module, you'll learn how to add borders, align text, and merge cells.</p>
+
+                        <div class="steps-container">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <div class="step-content">
+                                    <h4>Select Your Cells</h4>
+                                    <p>Click and drag to select the cells you want to format. You can also hold Shift and click to select a range, or Ctrl+Click to select non-adjacent cells.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <div class="step-content">
+                                    <h4>Adding Borders</h4>
+                                    <p>Go to the Home tab, find the Borders button (grid icon) in the Font group. Click the dropdown arrow and choose your border style: All Borders, Outside Borders, or custom options.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <div class="step-content">
+                                    <h4>Aligning Text</h4>
+                                    <p>Use the alignment buttons in the Home tab to align text left, center, or right horizontally. Use the vertical alignment buttons for top, middle, or bottom alignment.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">4</span>
+                                <div class="step-content">
+                                    <h4>Merging Cells</h4>
+                                    <p>Select the cells you want to merge, then click "Merge & Center" in the Home tab. This combines multiple cells into one and centers the content.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Excel Demo -->
+                        <div class="excel-demo">
+                            <div class="excel-titlebar">
+                                <div class="dots">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                                <span class="title">BasicFormatting.xlsx</span>
+                            </div>
+                            <div class="excel-ribbon">
+                                <span class="ribbon-tab active">Home</span>
+                                <span class="ribbon-tab">Insert</span>
+                                <span class="ribbon-tab">Page Layout</span>
+                            </div>
+                            <div class="excel-formula-bar">
+                                <span class="name-box">A1</span>
+                                <span class="fx">fx</span>
+                                <span class="formula-input">Sales Report</span>
+                            </div>
+                            <div class="excel-table-container">
+                                <table class="excel-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="row-num"></th>
+                                            <th class="col-header">A</th>
+                                            <th class="col-header">B</th>
+                                            <th class="col-header">C</th>
+                                            <th class="col-header">D</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="row-num">1</td>
+                                            <td colspan="4" class="merged-cell selected" style="text-align: center; font-weight: bold;">Sales Report Q1 2024</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">2</td>
+                                            <td style="font-weight: bold; border: 2px solid #333;">Product</td>
+                                            <td style="font-weight: bold; border: 2px solid #333;">January</td>
+                                            <td style="font-weight: bold; border: 2px solid #333;">February</td>
+                                            <td style="font-weight: bold; border: 2px solid #333;">March</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">3</td>
+                                            <td style="border: 1px solid #333;">Widget A</td>
+                                            <td style="border: 1px solid #333; text-align: right;">£1,200</td>
+                                            <td style="border: 1px solid #333; text-align: right;">£1,350</td>
+                                            <td style="border: 1px solid #333; text-align: right;">£1,100</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">4</td>
+                                            <td style="border: 1px solid #333;">Widget B</td>
+                                            <td style="border: 1px solid #333; text-align: right;">£850</td>
+                                            <td style="border: 1px solid #333; text-align: right;">£920</td>
+                                            <td style="border: 1px solid #333; text-align: right;">£780</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">5</td>
+                                            <td style="border: 1px solid #333;">Widget C</td>
+                                            <td style="border: 1px solid #333; text-align: right;">£2,100</td>
+                                            <td style="border: 1px solid #333; text-align: right;">£2,300</td>
+                                            <td style="border: 1px solid #333; text-align: right;">£2,450</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="excel-caption">Row 1 shows merged & centered title. Rows 2-5 have borders and right-aligned numbers.</div>
+                        </div>
+
+                        <div class="tips-box">
+                            <h4>💡 Pro Tip</h4>
+                            <p>Use keyboard shortcuts to speed up formatting: Ctrl+B for bold, Ctrl+1 to open Format Cells dialog, and Ctrl+Shift+& to apply outline borders.</p>
+                        </div>
+
+                        <div class="module-actions">
+                            <button class="btn btn-download" onclick="downloadExcel('basic-formatting')">
+                                📥 Download Practice File
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 2: Freeze Panes -->
+                <div class="module-card" id="module-2">
+                    <div class="module-header" onclick="toggleModule('module-2')">
+                        <div class="module-info">
+                            <span class="module-number">2</span>
+                            <div>
+                                <h3 class="module-title">Freeze Panes</h3>
+                                <p class="module-subtitle">Keep headers visible while scrolling through data</p>
+                            </div>
+                        </div>
+                        <span class="module-toggle">▼</span>
+                    </div>
+                    <div class="module-content">
+                        <p>When working with large datasets, it's easy to lose track of what each column represents. Freeze Panes keeps your headers visible while you scroll through your data.</p>
+
+                        <div class="steps-container">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <div class="step-content">
+                                    <h4>Position Your Selection</h4>
+                                    <p>Click on the cell below the row(s) and to the right of the column(s) you want to freeze. For example, to freeze the top row, click on cell A2.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <div class="step-content">
+                                    <h4>Access Freeze Panes</h4>
+                                    <p>Go to the View tab on the ribbon. In the Window group, click on "Freeze Panes" to see the dropdown options.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <div class="step-content">
+                                    <h4>Choose Your Freeze Option</h4>
+                                    <p><strong>Freeze Panes:</strong> Freezes rows above and columns to the left of the selected cell.<br>
+                                    <strong>Freeze Top Row:</strong> Only freezes the first row.<br>
+                                    <strong>Freeze First Column:</strong> Only freezes column A.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">4</span>
+                                <div class="step-content">
+                                    <h4>Unfreeze When Needed</h4>
+                                    <p>To unfreeze, go back to View → Freeze Panes → Unfreeze Panes. This removes all frozen rows and columns.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Excel Demo -->
+                        <div class="excel-demo">
+                            <div class="excel-titlebar">
+                                <div class="dots">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                                <span class="title">FreezePanes.xlsx</span>
+                            </div>
+                            <div class="excel-ribbon">
+                                <span class="ribbon-tab">Home</span>
+                                <span class="ribbon-tab">Insert</span>
+                                <span class="ribbon-tab active">View</span>
+                            </div>
+                            <div class="excel-formula-bar">
+                                <span class="name-box">A2</span>
+                                <span class="fx">fx</span>
+                                <span class="formula-input"></span>
+                            </div>
+                            <div class="excel-table-container">
+                                <table class="excel-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="row-num"></th>
+                                            <th class="col-header">A</th>
+                                            <th class="col-header">B</th>
+                                            <th class="col-header">C</th>
+                                            <th class="col-header">D</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr style="background: #E8F4FD; border-bottom: 3px solid #2563EB;">
+                                            <td class="row-num">1</td>
+                                            <td style="font-weight: bold;">Employee</td>
+                                            <td style="font-weight: bold;">Department</td>
+                                            <td style="font-weight: bold;">Salary</td>
+                                            <td style="font-weight: bold;">Start Date</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">2</td>
+                                            <td class="selected">John Smith</td>
+                                            <td>Sales</td>
+                                            <td>£55,000</td>
+                                            <td>01/15/2020</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">3</td>
+                                            <td>Jane Doe</td>
+                                            <td>Marketing</td>
+                                            <td>£62,000</td>
+                                            <td>03/22/2019</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">4</td>
+                                            <td>Bob Wilson</td>
+                                            <td>IT</td>
+                                            <td>£78,000</td>
+                                            <td>07/10/2018</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">5</td>
+                                            <td>Alice Brown</td>
+                                            <td>HR</td>
+                                            <td>£52,000</td>
+                                            <td>11/05/2021</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="excel-caption">Row 1 (headers) is frozen - indicated by the blue line. Click A2 before selecting Freeze Panes.</div>
+                        </div>
+
+                        <div class="tips-box">
+                            <h4>💡 Pro Tip</h4>
+                            <p>If you need to freeze multiple rows (like rows 1-3), click on a cell in row 4 (such as A4) before selecting Freeze Panes. Everything above that cell will be frozen.</p>
+                        </div>
+
+                        <div class="module-actions">
+                            <button class="btn btn-download" onclick="downloadExcel('freeze-panes')">
+                                📥 Download Practice File
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 3: Fonts and Colors -->
+                <div class="module-card" id="module-3">
+                    <div class="module-header" onclick="toggleModule('module-3')">
+                        <div class="module-info">
+                            <span class="module-number">3</span>
+                            <div>
+                                <h3 class="module-title">Fonts and Colors</h3>
+                                <p class="module-subtitle">Style your spreadsheet with fonts, colors, and backgrounds</p>
+                            </div>
+                        </div>
+                        <span class="module-toggle">▼</span>
+                    </div>
+                    <div class="module-content">
+                        <p>Make your spreadsheets visually appealing and easier to read by using fonts, text colors, and cell backgrounds effectively.</p>
+
+                        <div class="steps-container">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <div class="step-content">
+                                    <h4>Changing Font Style</h4>
+                                    <p>Select your cells, then use the Font dropdown in the Home tab to choose a different font. Common choices include Calibri, Arial, and Times New Roman.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <div class="step-content">
+                                    <h4>Adjusting Font Size</h4>
+                                    <p>Use the font size dropdown next to the font name, or click the A↑ (increase) and A↓ (decrease) buttons. You can also type a custom size directly.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <div class="step-content">
+                                    <h4>Applying Text Color</h4>
+                                    <p>Click the Font Color button (A with colored underline) in the Home tab. Click the dropdown arrow to choose from theme colors, standard colors, or custom colors.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">4</span>
+                                <div class="step-content">
+                                    <h4>Adding Cell Background</h4>
+                                    <p>Use the Fill Color button (paint bucket icon) to add a background color to selected cells. This is great for highlighting headers or important data.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Excel Demo -->
+                        <div class="excel-demo">
+                            <div class="excel-titlebar">
+                                <div class="dots">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                                <span class="title">FontsAndColors.xlsx</span>
+                            </div>
+                            <div class="excel-ribbon">
+                                <span class="ribbon-tab active">Home</span>
+                                <span class="ribbon-tab">Insert</span>
+                                <span class="ribbon-tab">Page Layout</span>
+                            </div>
+                            <div class="excel-formula-bar">
+                                <span class="name-box">A1</span>
+                                <span class="fx">fx</span>
+                                <span class="formula-input">Project Status</span>
+                            </div>
+                            <div class="excel-table-container">
+                                <table class="excel-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="row-num"></th>
+                                            <th class="col-header">A</th>
+                                            <th class="col-header">B</th>
+                                            <th class="col-header">C</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="row-num">1</td>
+                                            <td colspan="3" style="background: #1F4E79; color: white; font-size: 16px; font-weight: bold; text-align: center;">Project Status Report</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">2</td>
+                                            <td style="background: #D6DCE5; font-weight: bold;">Task</td>
+                                            <td style="background: #D6DCE5; font-weight: bold;">Owner</td>
+                                            <td style="background: #D6DCE5; font-weight: bold;">Status</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">3</td>
+                                            <td>Design Review</td>
+                                            <td>Sarah</td>
+                                            <td style="background: #C6EFCE; color: #006100;">Complete</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">4</td>
+                                            <td>Development</td>
+                                            <td>Mike</td>
+                                            <td style="background: #FFEB9C; color: #9C5700;">In Progress</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">5</td>
+                                            <td>Testing</td>
+                                            <td>Lisa</td>
+                                            <td style="background: #FFC7CE; color: #9C0006;">Not Started</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="excel-caption">Dark header with white text, gray subheaders, and color-coded status indicators.</div>
+                        </div>
+
+                        <div class="tips-box">
+                            <h4>💡 Pro Tip</h4>
+                            <p>Use consistent color schemes throughout your workbook. Stick to 2-3 main colors for a professional look. You can also use "Format Painter" (paintbrush icon) to copy formatting from one cell to others.</p>
+                        </div>
+
+                        <div class="module-actions">
+                            <button class="btn btn-download" onclick="downloadExcel('fonts-colors')">
+                                📥 Download Practice File
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 4: Cell Formats -->
+                <div class="module-card" id="module-4">
+                    <div class="module-header" onclick="toggleModule('module-4')">
+                        <div class="module-info">
+                            <span class="module-number">4</span>
+                            <div>
+                                <h3 class="module-title">Cell Formats</h3>
+                                <p class="module-subtitle">Display numbers as currency, dates, percentages, and more</p>
+                            </div>
+                        </div>
+                        <span class="module-toggle">▼</span>
+                    </div>
+                    <div class="module-content">
+                        <p>Cell formatting controls how numbers, dates, and text are displayed. The underlying data stays the same, but you can present it in different ways.</p>
+
+                        <div class="steps-container">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <div class="step-content">
+                                    <h4>Accessing Number Formats</h4>
+                                    <p>Select your cells and look at the Number group in the Home tab. Click the dropdown showing "General" to see format options, or click the dialog launcher (small arrow) for more options.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <div class="step-content">
+                                    <h4>Currency Format</h4>
+                                    <p>Click the £ button or select "Currency" from the dropdown. This adds a pound sign and two decimal places (e.g., 1234 becomes £1,234.00).</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <div class="step-content">
+                                    <h4>Percentage Format</h4>
+                                    <p>Click the % button to convert decimals to percentages. Note: 0.25 becomes 25%, not 0.25%. Enter 0.25 if you want 25%.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">4</span>
+                                <div class="step-content">
+                                    <h4>Date Formats</h4>
+                                    <p>Select "Short Date" or "Long Date" from the Number Format dropdown. You can customize the format (like MM/DD/YYYY or DD-MMM-YYYY) in Format Cells dialog (Ctrl+1).</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Excel Demo -->
+                        <div class="excel-demo">
+                            <div class="excel-titlebar">
+                                <div class="dots">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                                <span class="title">CellFormats.xlsx</span>
+                            </div>
+                            <div class="excel-ribbon">
+                                <span class="ribbon-tab active">Home</span>
+                                <span class="ribbon-tab">Insert</span>
+                                <span class="ribbon-tab">Page Layout</span>
+                            </div>
+                            <div class="excel-formula-bar">
+                                <span class="name-box">B2</span>
+                                <span class="fx">fx</span>
+                                <span class="formula-input">1500</span>
+                            </div>
+                            <div class="excel-table-container">
+                                <table class="excel-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="row-num"></th>
+                                            <th class="col-header">A</th>
+                                            <th class="col-header">B</th>
+                                            <th class="col-header">C</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="row-num">1</td>
+                                            <td style="font-weight: bold; background: #E2EFDA;">Format Type</td>
+                                            <td style="font-weight: bold; background: #E2EFDA;">Raw Value</td>
+                                            <td style="font-weight: bold; background: #E2EFDA;">Formatted Display</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">2</td>
+                                            <td>Currency</td>
+                                            <td class="selected">1500</td>
+                                            <td style="font-weight: 500;">£1,500.00</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">3</td>
+                                            <td>Percentage</td>
+                                            <td>0.156</td>
+                                            <td style="font-weight: 500;">15.6%</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">4</td>
+                                            <td>Date (Short)</td>
+                                            <td>45292</td>
+                                            <td style="font-weight: 500;">01/15/2024</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">5</td>
+                                            <td>Number</td>
+                                            <td>12345.678</td>
+                                            <td style="font-weight: 500;">12,345.68</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="excel-caption">Column B shows the actual stored values, Column C shows how formatting changes the display.</div>
+                        </div>
+
+                        <div class="tips-box">
+                            <h4>💡 Pro Tip</h4>
+                            <p>The quickest way to open the Format Cells dialog is pressing Ctrl+1. Here you can access all formatting options including custom number formats for special cases like phone numbers or product codes.</p>
+                        </div>
+
+                        <div class="module-actions">
+                            <button class="btn btn-download" onclick="downloadExcel('cell-formats')">
+                                📥 Download Practice File
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 5: Cell Selection & Navigation -->
+                <div class="module-card" id="module-5">
+                    <div class="module-header" onclick="toggleModule('module-5')">
+                        <div class="module-info">
+                            <span class="module-number">5</span>
+                            <div>
+                                <h3 class="module-title">Cell Selection & Navigation</h3>
+                                <p class="module-subtitle">Master keyboard shortcuts for faster navigation</p>
+                            </div>
+                        </div>
+                        <span class="module-toggle">▼</span>
+                    </div>
+                    <div class="module-content">
+                        <p>Efficient navigation is key to working quickly in Excel. Learn essential keyboard shortcuts that will save you hours of time.</p>
+
+                        <div class="steps-container">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <div class="step-content">
+                                    <h4>Basic Navigation</h4>
+                                    <p>Use arrow keys to move one cell at a time. Press <strong>Ctrl+Arrow</strong> to jump to the edge of data regions. <strong>Ctrl+Home</strong> goes to A1, <strong>Ctrl+End</strong> goes to the last used cell.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <div class="step-content">
+                                    <h4>Selecting Ranges</h4>
+                                    <p>Hold <strong>Shift</strong> while pressing arrow keys to select cells. <strong>Ctrl+Shift+End</strong> selects from current cell to the last used cell. <strong>Ctrl+A</strong> selects all data.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <div class="step-content">
+                                    <h4>Selecting Rows and Columns</h4>
+                                    <p><strong>Shift+Spacebar</strong> selects the entire row. <strong>Ctrl+Spacebar</strong> selects the entire column. Click row/column headers to select them directly.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">4</span>
+                                <div class="step-content">
+                                    <h4>Go To Dialog</h4>
+                                    <p>Press <strong>Ctrl+G</strong> or <strong>F5</strong> to open the Go To dialog. Type a cell address (like Z100) to jump directly there. Use "Special" for advanced selections.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="excel-demo">
+                            <div class="excel-titlebar">
+                                <div class="dots">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                                <span class="title">Navigation.xlsx</span>
+                            </div>
+                            <div class="excel-ribbon">
+                                <span class="ribbon-tab active">Home</span>
+                                <span class="ribbon-tab">Insert</span>
+                                <span class="ribbon-tab">View</span>
+                            </div>
+                            <div class="excel-formula-bar">
+                                <span class="name-box">A1:D5</span>
+                                <span class="fx">fx</span>
+                                <span class="formula-input"></span>
+                            </div>
+                            <div class="excel-table-container">
+                                <table class="excel-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="row-num"></th>
+                                            <th class="col-header">A</th>
+                                            <th class="col-header">B</th>
+                                            <th class="col-header">C</th>
+                                            <th class="col-header">D</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="row-num">1</td>
+                                            <td class="selected" style="background: #B4D7FF;">Name</td>
+                                            <td class="selected" style="background: #B4D7FF;">Age</td>
+                                            <td class="selected" style="background: #B4D7FF;">City</td>
+                                            <td class="selected" style="background: #B4D7FF;">Score</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">2</td>
+                                            <td class="selected" style="background: #B4D7FF;">John</td>
+                                            <td class="selected" style="background: #B4D7FF;">28</td>
+                                            <td class="selected" style="background: #B4D7FF;">London</td>
+                                            <td class="selected" style="background: #B4D7FF;">85</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">3</td>
+                                            <td class="selected" style="background: #B4D7FF;">Sarah</td>
+                                            <td class="selected" style="background: #B4D7FF;">34</td>
+                                            <td class="selected" style="background: #B4D7FF;">Manchester</td>
+                                            <td class="selected" style="background: #B4D7FF;">92</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">4</td>
+                                            <td class="selected" style="background: #B4D7FF;">Mike</td>
+                                            <td class="selected" style="background: #B4D7FF;">45</td>
+                                            <td class="selected" style="background: #B4D7FF;">Birmingham</td>
+                                            <td class="selected" style="background: #B4D7FF;">78</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">5</td>
+                                            <td class="selected" style="background: #B4D7FF;">Emma</td>
+                                            <td class="selected" style="background: #B4D7FF;">29</td>
+                                            <td class="selected" style="background: #B4D7FF;">Leeds</td>
+                                            <td class="selected" style="background: #B4D7FF;">88</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="excel-caption">Range A1:D5 selected using Ctrl+Shift+End from cell A1.</div>
+                        </div>
+
+                        <div class="tips-box">
+                            <h4>💡 Pro Tip</h4>
+                            <p>Double-click the border of a cell to jump to the last cell with data in that direction. This is the mouse equivalent of Ctrl+Arrow!</p>
+                        </div>
+
+                        <div class="module-actions">
+                            <button class="btn btn-download" onclick="downloadExcel('navigation')">
+                                📥 Download Practice File
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 6: Copy, Cut, and Paste Special -->
+                <div class="module-card" id="module-6">
+                    <div class="module-header" onclick="toggleModule('module-6')">
+                        <div class="module-info">
+                            <span class="module-number">6</span>
+                            <div>
+                                <h3 class="module-title">Copy, Cut & Paste Special</h3>
+                                <p class="module-subtitle">Master clipboard operations and paste options</p>
+                            </div>
+                        </div>
+                        <span class="module-toggle">▼</span>
+                    </div>
+                    <div class="module-content">
+                        <p>Beyond basic copy and paste, Excel offers powerful Paste Special options that let you paste only values, formats, formulas, or even transpose data.</p>
+
+                        <div class="steps-container">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <div class="step-content">
+                                    <h4>Basic Copy and Paste</h4>
+                                    <p><strong>Ctrl+C</strong> copies, <strong>Ctrl+X</strong> cuts, and <strong>Ctrl+V</strong> pastes. The marching ants border shows copied cells. Press Esc to cancel.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <div class="step-content">
+                                    <h4>Paste Special Dialog</h4>
+                                    <p>Press <strong>Ctrl+Alt+V</strong> to open Paste Special. Choose what to paste: Values (removes formulas), Formats, Column Widths, or Comments.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <div class="step-content">
+                                    <h4>Paste Values Only</h4>
+                                    <p>Copy cells with formulas, then use Paste Special → Values to paste only the calculated results. This is essential for removing formula dependencies.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">4</span>
+                                <div class="step-content">
+                                    <h4>Transpose Data</h4>
+                                    <p>Use Paste Special → Transpose to convert rows to columns or vice versa. Perfect for reformatting data layouts.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="excel-demo">
+                            <div class="excel-titlebar">
+                                <div class="dots">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                                <span class="title">PasteSpecial.xlsx</span>
+                            </div>
+                            <div class="excel-ribbon">
+                                <span class="ribbon-tab active">Home</span>
+                                <span class="ribbon-tab">Insert</span>
+                                <span class="ribbon-tab">View</span>
+                            </div>
+                            <div class="excel-formula-bar">
+                                <span class="name-box">B2</span>
+                                <span class="fx">fx</span>
+                                <span class="formula-input">=A2*1.2</span>
+                            </div>
+                            <div class="excel-table-container">
+                                <table class="excel-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="row-num"></th>
+                                            <th class="col-header">A</th>
+                                            <th class="col-header">B</th>
+                                            <th class="col-header">C</th>
+                                            <th class="col-header">D</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="row-num">1</td>
+                                            <td style="font-weight: bold;">Original</td>
+                                            <td style="font-weight: bold;">Formula</td>
+                                            <td style="font-weight: bold;">Paste Values</td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">2</td>
+                                            <td>100</td>
+                                            <td class="selected" style="background: #E2EFDA;">=A2*1.2 → 120</td>
+                                            <td style="background: #FFF2CC;">120</td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">3</td>
+                                            <td>200</td>
+                                            <td style="background: #E2EFDA;">=A3*1.2 → 240</td>
+                                            <td style="background: #FFF2CC;">240</td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">4</td>
+                                            <td>300</td>
+                                            <td style="background: #E2EFDA;">=A4*1.2 → 360</td>
+                                            <td style="background: #FFF2CC;">360</td>
+                                            <td></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="excel-caption">Column B has formulas (green). Column C shows Paste Values result (yellow) - just numbers, no formulas.</div>
+                        </div>
+
+                        <div class="tips-box">
+                            <h4>💡 Pro Tip</h4>
+                            <p>After pressing Ctrl+V, a small Paste Options button appears. Click it for quick access to paste options without opening the dialog!</p>
+                        </div>
+
+                        <div class="module-actions">
+                            <button class="btn btn-download" onclick="downloadExcel('paste-special')">
+                                📥 Download Practice File
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 7: Find and Replace -->
+                <div class="module-card" id="module-7">
+                    <div class="module-header" onclick="toggleModule('module-7')">
+                        <div class="module-info">
+                            <span class="module-number">7</span>
+                            <div>
+                                <h3 class="module-title">Find and Replace</h3>
+                                <p class="module-subtitle">Search for data and make bulk changes</p>
+                            </div>
+                        </div>
+                        <span class="module-toggle">▼</span>
+                    </div>
+                    <div class="module-content">
+                        <p>Find and Replace is a powerful tool for locating specific data and making bulk changes across your entire workbook.</p>
+
+                        <div class="steps-container">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <div class="step-content">
+                                    <h4>Finding Data</h4>
+                                    <p>Press <strong>Ctrl+F</strong> to open Find. Type your search term and click Find Next or Find All. Find All shows a list of all matches you can click to navigate.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <div class="step-content">
+                                    <h4>Replace Data</h4>
+                                    <p>Press <strong>Ctrl+H</strong> to open Find and Replace. Enter the text to find and the replacement text. Use Replace All for bulk changes.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <div class="step-content">
+                                    <h4>Search Options</h4>
+                                    <p>Click "Options" to access advanced settings: search within Sheet or Workbook, match case, match entire cell contents, or search in formulas vs values.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">4</span>
+                                <div class="step-content">
+                                    <h4>Using Wildcards</h4>
+                                    <p>Use <strong>*</strong> to match any characters (e.g., "Sales*" finds "Sales", "Sales Team", "Salesperson"). Use <strong>?</strong> to match a single character.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="excel-demo">
+                            <div class="excel-titlebar">
+                                <div class="dots">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                                <span class="title">FindReplace.xlsx</span>
+                            </div>
+                            <div class="excel-ribbon">
+                                <span class="ribbon-tab active">Home</span>
+                                <span class="ribbon-tab">Insert</span>
+                                <span class="ribbon-tab">View</span>
+                            </div>
+                            <div class="excel-formula-bar">
+                                <span class="name-box">B3</span>
+                                <span class="fx">fx</span>
+                                <span class="formula-input">UK Sales</span>
+                            </div>
+                            <div class="excel-table-container">
+                                <table class="excel-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="row-num"></th>
+                                            <th class="col-header">A</th>
+                                            <th class="col-header">B</th>
+                                            <th class="col-header">C</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="row-num">1</td>
+                                            <td style="font-weight: bold;">ID</td>
+                                            <td style="font-weight: bold;">Department</td>
+                                            <td style="font-weight: bold;">Amount</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">2</td>
+                                            <td>001</td>
+                                            <td style="background: #FFFF00;">UK Sales</td>
+                                            <td>£5,000</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">3</td>
+                                            <td>002</td>
+                                            <td class="selected" style="background: #FFFF00;">UK Sales</td>
+                                            <td>£7,500</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">4</td>
+                                            <td>003</td>
+                                            <td>Marketing</td>
+                                            <td>£3,200</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">5</td>
+                                            <td>004</td>
+                                            <td style="background: #FFFF00;">UK Sales</td>
+                                            <td>£4,800</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="excel-caption">Find All highlights all cells containing "UK Sales" (shown in yellow).</div>
+                        </div>
+
+                        <div class="tips-box">
+                            <h4>💡 Pro Tip</h4>
+                            <p>To find and replace formatting (not just text), click "Options" then "Format" to specify font, fill color, or other formatting to search for!</p>
+                        </div>
+
+                        <div class="module-actions">
+                            <button class="btn btn-download" onclick="downloadExcel('find-replace')">
+                                📥 Download Practice File
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 8: Printing Basics -->
+                <div class="module-card" id="module-8">
+                    <div class="module-header" onclick="toggleModule('module-8')">
+                        <div class="module-info">
+                            <span class="module-number">8</span>
+                            <div>
+                                <h3 class="module-title">Printing Basics</h3>
+                                <p class="module-subtitle">Set up pages, headers, and print areas</p>
+                            </div>
+                        </div>
+                        <span class="module-toggle">▼</span>
+                    </div>
+                    <div class="module-content">
+                        <p>Learn how to prepare your spreadsheets for printing with proper page setup, headers, footers, and print areas.</p>
+
+                        <div class="steps-container">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <div class="step-content">
+                                    <h4>Print Preview</h4>
+                                    <p>Press <strong>Ctrl+P</strong> to open Print Preview. This shows exactly how your document will print. Check for cut-off columns or rows before printing.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <div class="step-content">
+                                    <h4>Page Setup</h4>
+                                    <p>Go to Page Layout tab to set orientation (Portrait/Landscape), margins, and paper size. Use "Fit to 1 page" to shrink content to fit on one page.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <div class="step-content">
+                                    <h4>Print Titles</h4>
+                                    <p>In Page Layout → Print Titles, set rows to repeat at top. This prints your header row on every page - essential for multi-page reports.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">4</span>
+                                <div class="step-content">
+                                    <h4>Set Print Area</h4>
+                                    <p>Select the range you want to print, then go to Page Layout → Print Area → Set Print Area. Only this area will print, ignoring other data.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="excel-demo">
+                            <div class="excel-titlebar">
+                                <div class="dots">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                                <span class="title">PrintSetup.xlsx</span>
+                            </div>
+                            <div class="excel-ribbon">
+                                <span class="ribbon-tab">Home</span>
+                                <span class="ribbon-tab">Insert</span>
+                                <span class="ribbon-tab active">Page Layout</span>
+                            </div>
+                            <div class="excel-formula-bar">
+                                <span class="name-box">A1</span>
+                                <span class="fx">fx</span>
+                                <span class="formula-input">Sales Report</span>
+                            </div>
+                            <div class="excel-table-container">
+                                <table class="excel-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="row-num"></th>
+                                            <th class="col-header">A</th>
+                                            <th class="col-header">B</th>
+                                            <th class="col-header">C</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="row-num">1</td>
+                                            <td colspan="3" style="text-align: center; font-weight: bold; border: 2px dashed #2563EB;">Print Area Selected</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">2</td>
+                                            <td style="font-weight: bold; background: #E8F4FD; border: 2px dashed #2563EB;">Product</td>
+                                            <td style="font-weight: bold; background: #E8F4FD; border: 2px dashed #2563EB;">Q1</td>
+                                            <td style="font-weight: bold; background: #E8F4FD; border: 2px dashed #2563EB;">Q2</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">3</td>
+                                            <td style="border: 2px dashed #2563EB;">Widget A</td>
+                                            <td style="border: 2px dashed #2563EB;">£10,000</td>
+                                            <td style="border: 2px dashed #2563EB;">£12,000</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">4</td>
+                                            <td style="border: 2px dashed #2563EB;">Widget B</td>
+                                            <td style="border: 2px dashed #2563EB;">£8,000</td>
+                                            <td style="border: 2px dashed #2563EB;">£9,500</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="excel-caption">Dashed border indicates the set Print Area. Only cells within this area will print.</div>
+                        </div>
+
+                        <div class="tips-box">
+                            <h4>💡 Pro Tip</h4>
+                            <p>Use View → Page Break Preview to see exactly where pages will break and drag the blue lines to adjust them manually!</p>
+                        </div>
+
+                        <div class="module-actions">
+                            <button class="btn btn-download" onclick="downloadExcel('print-setup')">
+                                📥 Download Practice File
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section class="quiz-section" id="quiz">
+        <div class="container">
+            <div class="quiz-container">
+                <div class="quiz-card">
+                    <div class="quiz-header">
+                        <h2>Beginner Quiz</h2>
+                        <p class="quiz-progress">Test your knowledge</p>
+                        <div class="quiz-progress-bar">
+                            <div class="quiz-progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="quiz-body" id="quiz-content">
+                        <!-- Quiz Start Screen -->
+                        <div class="quiz-start" id="quiz-start">
+                            <h3>Ready to Test Your Knowledge?</h3>
+                            <p>Take this quiz to see how well you've learned the beginner Excel concepts.</p>
+                            <div class="quiz-info">
+                                <div class="quiz-info-item">
+                                    <span class="number">20</span>
+                                    <span class="label">Questions</span>
+                                </div>
+                                <div class="quiz-info-item">
+                                    <span class="number">∞</span>
+                                    <span class="label">Attempts</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" onclick="startQuiz('beginner')">Start Quiz</button>
+                        </div>
+                        <!-- Quiz questions will be dynamically inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation to Next Level -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Ready for the Next Level?</h2>
+                <p class="cta-text">Move on to learn essential formulas and more advanced features.</p>
+                <a href="intermediate.html" class="btn btn-primary btn-large">Continue to Intermediate →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="../images/logo.jpg" alt="CVS Complete Vehicle Support" style="height: 40px;">
+                </div>
+                <p class="footer-text">Learn Microsoft Excel from beginner to advanced with free tutorials and practice files.</p>
+                <div class="footer-links">
+                    <a href="beginner.html">Beginner</a>
+                    <a href="intermediate.html">Intermediate</a>
+                    <a href="advanced.html">Advanced</a>
+                    <a href="tables.html">Tables</a>
+                    <a href="videos.html">Videos</a>
+                    <a href="shortcuts.html">Shortcuts</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/quiz.js"></script>
+    <script src="../js/excel-generator.js"></script>
+    <script src="../js/pdf-generator.js"></script>
+</body>
+</html>

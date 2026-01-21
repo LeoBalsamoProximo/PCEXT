@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Excel Tutorials - Excel Mastery</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../home.html" class="nav-logo">
+                <img src="../images/logo.jpg" alt="CVS Complete Vehicle Support">
+            </a>
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <span class="hamburger"></span>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="../home.html" class="nav-link">Home</a></li>
+                <li><a href="beginner.html" class="nav-link">Beginner</a></li>
+                <li><a href="intermediate.html" class="nav-link">Intermediate</a></li>
+                <li><a href="advanced.html" class="nav-link active">Advanced</a></li>
+                <li><a href="tables.html" class="nav-link">Tables</a></li>
+                <li><a href="videos.html" class="nav-link">Videos</a></li>
+                <li><a href="shortcuts.html" class="nav-link">Shortcuts</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <span class="level-badge" style="background: var(--color-advanced-light); color: var(--color-advanced);">Advanced</span>
+            <h1 class="page-title">Expert Excel Functions</h1>
+            <p class="page-description">Master powerful lookup functions and multi-criteria formulas used by Excel professionals in data analysis and business intelligence.</p>
+            <button class="btn btn-download" onclick="generatePDF('advanced')" style="margin-top: 1rem;">
+                📄 Download Reference Guide (PDF)
+            </button>
+        </div>
+    </header>
+
+    <!-- Modules Section -->
+    <section class="modules-section">
+        <div class="container">
+            <div class="modules-container">
+
+                <!-- Module 1: XLOOKUP Function -->
+                <div class="module-card" id="module-1">
+                    <div class="module-header" onclick="toggleModule('module-1')">
+                        <div class="module-info">
+                            <span class="module-number">1</span>
+                            <div>
+                                <h3 class="module-title">XLOOKUP Function</h3>
+                                <p class="module-subtitle">The modern replacement for VLOOKUP and HLOOKUP</p>
+                            </div>
+                        </div>
+                        <span class="module-toggle">▼</span>
+                    </div>
+                    <div class="module-content">
+                        <p>XLOOKUP is Excel's modern lookup function, introduced in Microsoft 365. It's more flexible and powerful than VLOOKUP, with simpler syntax and no column index limitations.</p>
+
+                        <div class="steps-container">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <div class="step-content">
+                                    <h4>Basic Syntax</h4>
+                                    <p><code>=XLOOKUP(lookup_value, lookup_array, return_array, [if_not_found], [match_mode], [search_mode])</code><br>
+                                    Only the first 3 arguments are required.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <div class="step-content">
+                                    <h4>Simple Lookup Example</h4>
+                                    <p>To find a product's price:<br>
+                                    <code>=XLOOKUP("Widget A", A2:A10, C2:C10)</code><br>
+                                    Searches for "Widget A" in column A, returns the matching value from column C.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <div class="step-content">
+                                    <h4>Handling Not Found</h4>
+                                    <p>Add a custom message when the lookup fails:<br>
+                                    <code>=XLOOKUP(E1, A:A, B:B, "Not Found")</code><br>
+                                    Returns "Not Found" instead of an error if no match exists.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">4</span>
+                                <div class="step-content">
+                                    <h4>Key Advantages Over VLOOKUP</h4>
+                                    <p>• Can look left (return column can be before lookup column)<br>
+                                    • No column index number needed<br>
+                                    • Built-in error handling<br>
+                                    • Can return entire rows/columns<br>
+                                    • Supports approximate and wildcard matches</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Excel Demo -->
+                        <div class="excel-demo">
+                            <div class="excel-titlebar">
+                                <div class="dots">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                                <span class="title">XLOOKUPFunction.xlsx</span>
+                            </div>
+                            <div class="excel-ribbon">
+                                <span class="ribbon-tab">Home</span>
+                                <span class="ribbon-tab">Insert</span>
+                                <span class="ribbon-tab active">Formulas</span>
+                            </div>
+                            <div class="excel-formula-bar">
+                                <span class="name-box">F2</span>
+                                <span class="fx">fx</span>
+                                <span class="formula-input">=XLOOKUP(E2,A2:A5,C2:C5,"Not Found")</span>
+                            </div>
+                            <div class="excel-table-container">
+                                <table class="excel-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="row-num"></th>
+                                            <th class="col-header">A</th>
+                                            <th class="col-header">B</th>
+                                            <th class="col-header">C</th>
+                                            <th class="col-header">D</th>
+                                            <th class="col-header">E</th>
+                                            <th class="col-header">F</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="row-num">1</td>
+                                            <td style="font-weight: bold;">Product ID</td>
+                                            <td style="font-weight: bold;">Name</td>
+                                            <td style="font-weight: bold;">Price</td>
+                                            <td></td>
+                                            <td style="font-weight: bold;">Search</td>
+                                            <td style="font-weight: bold;">Price</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">2</td>
+                                            <td style="background: #DBEAFE;">P001</td>
+                                            <td>Laptop</td>
+                                            <td style="background: #DBEAFE;">£999</td>
+                                            <td></td>
+                                            <td style="background: #FEF3C7;">P003</td>
+                                            <td class="selected result-cell">£299</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">3</td>
+                                            <td>P002</td>
+                                            <td>Mouse</td>
+                                            <td>£49</td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">4</td>
+                                            <td style="background: #D1FAE5;">P003</td>
+                                            <td>Keyboard</td>
+                                            <td style="background: #D1FAE5;">£299</td>
+                                            <td></td>
+                                            <td colspan="2" class="formula-cell" style="font-size: 10px;">=XLOOKUP(E2,A2:A5,C2:C5)</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">5</td>
+                                            <td>P004</td>
+                                            <td>Monitor</td>
+                                            <td>£399</td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="excel-caption">XLOOKUP finds "P003" in column A (green) and returns the corresponding price from column C.</div>
+                        </div>
+
+                        <div class="tips-box">
+                            <h4>💡 Pro Tip</h4>
+                            <p>XLOOKUP can return multiple columns at once! Use <code>=XLOOKUP(E2, A:A, B:D)</code> to return columns B, C, and D in one formula. This spills results across multiple cells.</p>
+                        </div>
+
+                        <div class="module-actions">
+                            <button class="btn btn-download" onclick="downloadExcel('xlookup-function')">
+                                📥 Download Practice File
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 2: SUMIFS Function -->
+                <div class="module-card" id="module-2">
+                    <div class="module-header" onclick="toggleModule('module-2')">
+                        <div class="module-info">
+                            <span class="module-number">2</span>
+                            <div>
+                                <h3 class="module-title">SUMIFS Function</h3>
+                                <p class="module-subtitle">Sum values with multiple criteria</p>
+                            </div>
+                        </div>
+                        <span class="module-toggle">▼</span>
+                    </div>
+                    <div class="module-content">
+                        <p>SUMIFS extends SUMIF by allowing multiple conditions. All criteria must be met for a value to be included in the sum.</p>
+
+                        <div class="steps-container">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <div class="step-content">
+                                    <h4>Basic Syntax</h4>
+                                    <p><code>=SUMIFS(sum_range, criteria_range1, criteria1, [criteria_range2, criteria2], ...)</code><br>
+                                    Note: Sum range comes FIRST (unlike SUMIF where it's last).</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <div class="step-content">
+                                    <h4>Two Criteria Example</h4>
+                                    <p>Sum sales where Region="North" AND Product="Widget A":<br>
+                                    <code>=SUMIFS(C:C, A:A, "North", B:B, "Widget A")</code></p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <div class="step-content">
+                                    <h4>Date Range Criteria</h4>
+                                    <p>Sum values between two dates:<br>
+                                    <code>=SUMIFS(B:B, A:A, ">=1/1/2024", A:A, "<=3/31/2024")</code><br>
+                                    Use the same criteria range twice for range conditions.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">4</span>
+                                <div class="step-content">
+                                    <h4>Using Cell References</h4>
+                                    <p>Reference cells for dynamic criteria:<br>
+                                    <code>=SUMIFS(C:C, A:A, F1, B:B, ">="&G1)</code><br>
+                                    Use & to concatenate operators with cell references.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Excel Demo -->
+                        <div class="excel-demo">
+                            <div class="excel-titlebar">
+                                <div class="dots">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                                <span class="title">SUMIFSFunction.xlsx</span>
+                            </div>
+                            <div class="excel-ribbon">
+                                <span class="ribbon-tab">Home</span>
+                                <span class="ribbon-tab">Insert</span>
+                                <span class="ribbon-tab active">Formulas</span>
+                            </div>
+                            <div class="excel-formula-bar">
+                                <span class="name-box">G2</span>
+                                <span class="fx">fx</span>
+                                <span class="formula-input">=SUMIFS(C2:C9,A2:A9,"North",B2:B9,"Q1")</span>
+                            </div>
+                            <div class="excel-table-container">
+                                <table class="excel-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="row-num"></th>
+                                            <th class="col-header">A</th>
+                                            <th class="col-header">B</th>
+                                            <th class="col-header">C</th>
+                                            <th class="col-header">D</th>
+                                            <th class="col-header">E</th>
+                                            <th class="col-header">F</th>
+                                            <th class="col-header">G</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="row-num">1</td>
+                                            <td style="font-weight: bold;">Region</td>
+                                            <td style="font-weight: bold;">Quarter</td>
+                                            <td style="font-weight: bold;">Sales</td>
+                                            <td></td>
+                                            <td style="font-weight: bold;">Region</td>
+                                            <td style="font-weight: bold;">Quarter</td>
+                                            <td style="font-weight: bold;">Total</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">2</td>
+                                            <td style="background: #DBEAFE;">North</td>
+                                            <td style="background: #D1FAE5;">Q1</td>
+                                            <td style="background: #FEF3C7;">£12,000</td>
+                                            <td></td>
+                                            <td>North</td>
+                                            <td>Q1</td>
+                                            <td class="selected result-cell">£26,500</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">3</td>
+                                            <td>South</td>
+                                            <td>Q1</td>
+                                            <td>£8,500</td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">4</td>
+                                            <td style="background: #DBEAFE;">North</td>
+                                            <td style="background: #D1FAE5;">Q1</td>
+                                            <td style="background: #FEF3C7;">£14,500</td>
+                                            <td></td>
+                                            <td colspan="3" style="font-size: 10px; color: #666;">Criteria: Region="North" AND Quarter="Q1"</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">5</td>
+                                            <td>North</td>
+                                            <td>Q2</td>
+                                            <td>£15,200</td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">6</td>
+                                            <td>South</td>
+                                            <td>Q2</td>
+                                            <td>£9,800</td>
+                                            <td></td>
+                                            <td colspan="3" class="formula-cell" style="font-size: 9px;">=SUMIFS(C:C,A:A,"North",B:B,"Q1")</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="excel-caption">SUMIFS adds only rows where Region="North" (blue) AND Quarter="Q1" (green): £12,000 + £14,500 = £26,500</div>
+                        </div>
+
+                        <div class="tips-box">
+                            <h4>💡 Pro Tip</h4>
+                            <p>All criteria ranges must have the same dimensions. You can add up to 127 criteria pairs. For OR logic instead of AND, use multiple SUMIFS added together or switch to SUMPRODUCT.</p>
+                        </div>
+
+                        <div class="module-actions">
+                            <button class="btn btn-download" onclick="downloadExcel('sumifs-function')">
+                                📥 Download Practice File
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 3: IFS Function -->
+                <div class="module-card" id="module-3">
+                    <div class="module-header" onclick="toggleModule('module-3')">
+                        <div class="module-info">
+                            <span class="module-number">3</span>
+                            <div>
+                                <h3 class="module-title">IFS Function</h3>
+                                <p class="module-subtitle">Check multiple conditions without nesting IFs</p>
+                            </div>
+                        </div>
+                        <span class="module-toggle">▼</span>
+                    </div>
+                    <div class="module-content">
+                        <p>IFS evaluates multiple conditions and returns the value for the first TRUE condition. It replaces complex nested IF statements with cleaner, more readable formulas.</p>
+
+                        <div class="steps-container">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <div class="step-content">
+                                    <h4>Basic Syntax</h4>
+                                    <p><code>=IFS(condition1, value1, [condition2, value2], ...)</code><br>
+                                    Each condition is paired with the value to return if that condition is TRUE.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <div class="step-content">
+                                    <h4>Grading Example</h4>
+                                    <p>Convert a score to a letter grade:<br>
+                                    <code>=IFS(A1>=90,"A", A1>=80,"B", A1>=70,"C", A1>=60,"D", TRUE,"F")</code></p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <div class="step-content">
+                                    <h4>Order Matters</h4>
+                                    <p>IFS stops at the first TRUE condition. For grade ranges, check from highest to lowest. A score of 95 would match A1>=90 first and return "A".</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">4</span>
+                                <div class="step-content">
+                                    <h4>Default/Else Value</h4>
+                                    <p>Use TRUE as the final condition to provide a default value:<br>
+                                    <code>=IFS(condition1, "Yes", condition2, "Maybe", TRUE, "No")</code><br>
+                                    TRUE always evaluates as true, catching all remaining cases.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Excel Demo -->
+                        <div class="excel-demo">
+                            <div class="excel-titlebar">
+                                <div class="dots">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                                <span class="title">IFSFunction.xlsx</span>
+                            </div>
+                            <div class="excel-ribbon">
+                                <span class="ribbon-tab">Home</span>
+                                <span class="ribbon-tab">Insert</span>
+                                <span class="ribbon-tab active">Formulas</span>
+                            </div>
+                            <div class="excel-formula-bar">
+                                <span class="name-box">C2</span>
+                                <span class="fx">fx</span>
+                                <span class="formula-input">=IFS(B2>=90,"A",B2>=80,"B",B2>=70,"C",B2>=60,"D",TRUE,"F")</span>
+                            </div>
+                            <div class="excel-table-container">
+                                <table class="excel-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="row-num"></th>
+                                            <th class="col-header">A</th>
+                                            <th class="col-header">B</th>
+                                            <th class="col-header">C</th>
+                                            <th class="col-header">D</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="row-num">1</td>
+                                            <td style="font-weight: bold;">Student</td>
+                                            <td style="font-weight: bold;">Score</td>
+                                            <td style="font-weight: bold;">Grade</td>
+                                            <td style="font-weight: bold;">Status</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">2</td>
+                                            <td>Alice</td>
+                                            <td style="background: #DBEAFE;">92</td>
+                                            <td class="selected" style="background: #D1FAE5;">A</td>
+                                            <td style="background: #D1FAE5;">Excellent</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">3</td>
+                                            <td>Bob</td>
+                                            <td>78</td>
+                                            <td>C</td>
+                                            <td>Average</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">4</td>
+                                            <td>Carol</td>
+                                            <td>85</td>
+                                            <td>B</td>
+                                            <td>Good</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">5</td>
+                                            <td>David</td>
+                                            <td>55</td>
+                                            <td style="background: #FEE2E2;">F</td>
+                                            <td style="background: #FEE2E2;">Needs Improvement</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">6</td>
+                                            <td colspan="4" style="font-size: 10px; background: #F3F4F6;">
+                                                <strong>Grade Rules:</strong> A≥90, B≥80, C≥70, D≥60, F&lt;60
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="excel-caption">IFS checks conditions in order: 92≥90 is TRUE, so it returns "A" without checking other conditions.</div>
+                        </div>
+
+                        <div class="tips-box">
+                            <h4>💡 Pro Tip</h4>
+                            <p>IFS is much cleaner than nested IF statements. Compare:<br>
+                            <strong>Nested IF:</strong> =IF(A1>=90,"A",IF(A1>=80,"B",IF(A1>=70,"C","F")))<br>
+                            <strong>IFS:</strong> =IFS(A1>=90,"A",A1>=80,"B",A1>=70,"C",TRUE,"F")</p>
+                        </div>
+
+                        <div class="module-actions">
+                            <button class="btn btn-download" onclick="downloadExcel('ifs-function')">
+                                📥 Download Practice File
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 4: AVERAGEIF Function -->
+                <div class="module-card" id="module-4">
+                    <div class="module-header" onclick="toggleModule('module-4')">
+                        <div class="module-info">
+                            <span class="module-number">4</span>
+                            <div>
+                                <h3 class="module-title">AVERAGEIF Function</h3>
+                                <p class="module-subtitle">Calculate conditional averages</p>
+                            </div>
+                        </div>
+                        <span class="module-toggle">▼</span>
+                    </div>
+                    <div class="module-content">
+                        <p>AVERAGEIF calculates the average of cells that meet a specific condition. Like SUMIF, but returns the mean instead of the total.</p>
+
+                        <div class="steps-container">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <div class="step-content">
+                                    <h4>Basic Syntax</h4>
+                                    <p><code>=AVERAGEIF(range, criteria, [average_range])</code><br>
+                                    Similar to SUMIF: check range for criteria, average the average_range.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <div class="step-content">
+                                    <h4>Text Criteria Example</h4>
+                                    <p>Average salary for the Sales department:<br>
+                                    <code>=AVERAGEIF(A:A, "Sales", B:B)</code><br>
+                                    Averages column B values where column A equals "Sales".</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <div class="step-content">
+                                    <h4>Numeric Criteria</h4>
+                                    <p>Average of scores above 80:<br>
+                                    <code>=AVERAGEIF(B:B, ">80")</code><br>
+                                    When criteria range and average range are the same, omit the third argument.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">4</span>
+                                <div class="step-content">
+                                    <h4>AVERAGEIFS for Multiple Criteria</h4>
+                                    <p>For multiple conditions, use AVERAGEIFS:<br>
+                                    <code>=AVERAGEIFS(C:C, A:A, "North", B:B, ">1000")</code><br>
+                                    Average of C where A="North" AND B>1000.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Excel Demo -->
+                        <div class="excel-demo">
+                            <div class="excel-titlebar">
+                                <div class="dots">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                                <span class="title">AVERAGEIFFunction.xlsx</span>
+                            </div>
+                            <div class="excel-ribbon">
+                                <span class="ribbon-tab">Home</span>
+                                <span class="ribbon-tab">Insert</span>
+                                <span class="ribbon-tab active">Formulas</span>
+                            </div>
+                            <div class="excel-formula-bar">
+                                <span class="name-box">E2</span>
+                                <span class="fx">fx</span>
+                                <span class="formula-input">=AVERAGEIF(A2:A7,"Sales",B2:B7)</span>
+                            </div>
+                            <div class="excel-table-container">
+                                <table class="excel-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="row-num"></th>
+                                            <th class="col-header">A</th>
+                                            <th class="col-header">B</th>
+                                            <th class="col-header">C</th>
+                                            <th class="col-header">D</th>
+                                            <th class="col-header">E</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="row-num">1</td>
+                                            <td style="font-weight: bold;">Department</td>
+                                            <td style="font-weight: bold;">Salary</td>
+                                            <td></td>
+                                            <td style="font-weight: bold;">Department</td>
+                                            <td style="font-weight: bold;">Avg Salary</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">2</td>
+                                            <td style="background: #DBEAFE;">Sales</td>
+                                            <td style="background: #DBEAFE;">£55,000</td>
+                                            <td></td>
+                                            <td>Sales</td>
+                                            <td class="selected result-cell">£56,667</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">3</td>
+                                            <td>Marketing</td>
+                                            <td>£62,000</td>
+                                            <td></td>
+                                            <td>Marketing</td>
+                                            <td style="background: #E2EFDA;">£64,500</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">4</td>
+                                            <td style="background: #DBEAFE;">Sales</td>
+                                            <td style="background: #DBEAFE;">£58,000</td>
+                                            <td></td>
+                                            <td>IT</td>
+                                            <td style="background: #E2EFDA;">£75,000</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">5</td>
+                                            <td>IT</td>
+                                            <td>£75,000</td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">6</td>
+                                            <td style="background: #DBEAFE;">Sales</td>
+                                            <td style="background: #DBEAFE;">£57,000</td>
+                                            <td></td>
+                                            <td colspan="2" class="formula-cell" style="font-size: 10px;">=AVERAGEIF(A:A,"Sales",B:B)</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">7</td>
+                                            <td>Marketing</td>
+                                            <td>£67,000</td>
+                                            <td></td>
+                                            <td colspan="2" style="font-size: 10px; color: #666;">(£55k+£58k+£57k)/3 = £56,667</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="excel-caption">AVERAGEIF averages only Sales salaries (blue): (£55,000 + £58,000 + £57,000) / 3 = £56,667</div>
+                        </div>
+
+                        <div class="tips-box">
+                            <h4>💡 Pro Tip</h4>
+                            <p>Combine with other functions for deeper analysis. Use COUNTIF to verify how many values were averaged, or pair with MAX/MIN to see the range. AVERAGEIF ignores text, blank cells, and logical values in the average range.</p>
+                        </div>
+
+                        <div class="module-actions">
+                            <button class="btn btn-download" onclick="downloadExcel('averageif-function')">
+                                📥 Download Practice File
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 5: VLOOKUP Function -->
+                <div class="module-card" id="module-5">
+                    <div class="module-header" onclick="toggleModule('module-5')">
+                        <div class="module-info">
+                            <span class="module-number">5</span>
+                            <div>
+                                <h3 class="module-title">VLOOKUP Function</h3>
+                                <p class="module-subtitle">Look up values in a table (classic method)</p>
+                            </div>
+                        </div>
+                        <span class="module-toggle">▼</span>
+                    </div>
+                    <div class="module-content">
+                        <p>VLOOKUP is the classic lookup function in Excel. While XLOOKUP is more powerful, VLOOKUP is still widely used and important to understand for working with existing spreadsheets.</p>
+
+                        <div class="steps-container">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <div class="step-content">
+                                    <h4>Basic Syntax</h4>
+                                    <p><code>=VLOOKUP(lookup_value, table_array, col_index_num, [range_lookup])</code><br>
+                                    The V stands for Vertical - it searches down the first column of a table.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <div class="step-content">
+                                    <h4>Understanding Arguments</h4>
+                                    <p><strong>lookup_value:</strong> What to find<br>
+                                    <strong>table_array:</strong> The table to search<br>
+                                    <strong>col_index_num:</strong> Which column to return (1, 2, 3...)<br>
+                                    <strong>range_lookup:</strong> FALSE for exact match (usually what you want)</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <div class="step-content">
+                                    <h4>Example Formula</h4>
+                                    <p><code>=VLOOKUP(A2, $F$2:$H$10, 3, FALSE)</code><br>
+                                    Looks up A2 in the first column of F2:H10, returns value from column 3 (H), exact match.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">4</span>
+                                <div class="step-content">
+                                    <h4>Limitations of VLOOKUP</h4>
+                                    <p>VLOOKUP can only search the leftmost column and return values to the right. It's slower on large datasets. Consider XLOOKUP or INDEX/MATCH for more flexibility.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="excel-demo">
+                            <div class="excel-titlebar">
+                                <div class="dots">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                                <span class="title">VLOOKUPFunction.xlsx</span>
+                            </div>
+                            <div class="excel-ribbon">
+                                <span class="ribbon-tab">Home</span>
+                                <span class="ribbon-tab">Insert</span>
+                                <span class="ribbon-tab active">Formulas</span>
+                            </div>
+                            <div class="excel-formula-bar">
+                                <span class="name-box">C2</span>
+                                <span class="fx">fx</span>
+                                <span class="formula-input">=VLOOKUP(A2,$E$2:$G$5,3,FALSE)</span>
+                            </div>
+                            <div class="excel-table-container">
+                                <table class="excel-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="row-num"></th>
+                                            <th class="col-header">A</th>
+                                            <th class="col-header">B</th>
+                                            <th class="col-header">C</th>
+                                            <th class="col-header">D</th>
+                                            <th class="col-header">E</th>
+                                            <th class="col-header">F</th>
+                                            <th class="col-header">G</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="row-num">1</td>
+                                            <td style="font-weight: bold;">Code</td>
+                                            <td style="font-weight: bold;">Qty</td>
+                                            <td style="font-weight: bold;">Price</td>
+                                            <td></td>
+                                            <td style="font-weight: bold; background: #E2EFDA;">Code</td>
+                                            <td style="font-weight: bold; background: #E2EFDA;">Item</td>
+                                            <td style="font-weight: bold; background: #E2EFDA;">Price</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">2</td>
+                                            <td style="background: #DBEAFE;">P001</td>
+                                            <td>5</td>
+                                            <td class="selected result-cell">£29.99</td>
+                                            <td></td>
+                                            <td style="background: #E2EFDA;">P001</td>
+                                            <td style="background: #E2EFDA;">Widget</td>
+                                            <td style="background: #E2EFDA;">£29.99</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">3</td>
+                                            <td>P003</td>
+                                            <td>2</td>
+                                            <td>£15.50</td>
+                                            <td></td>
+                                            <td style="background: #E2EFDA;">P002</td>
+                                            <td style="background: #E2EFDA;">Gadget</td>
+                                            <td style="background: #E2EFDA;">£49.99</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">4</td>
+                                            <td>P002</td>
+                                            <td>3</td>
+                                            <td>£49.99</td>
+                                            <td></td>
+                                            <td style="background: #E2EFDA;">P003</td>
+                                            <td style="background: #E2EFDA;">Gizmo</td>
+                                            <td style="background: #E2EFDA;">£15.50</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="excel-caption">VLOOKUP finds P001 in the lookup table (green) and returns the price from column 3.</div>
+                        </div>
+
+                        <div class="tips-box">
+                            <h4>💡 Pro Tip</h4>
+                            <p>Always use FALSE for the last argument unless you specifically need approximate matching for ranges (like tax brackets). Using TRUE or omitting it can cause incorrect matches!</p>
+                        </div>
+
+                        <div class="module-actions">
+                            <button class="btn btn-download" onclick="downloadExcel('vlookup-function')">
+                                📥 Download Practice File
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 6: INDEX/MATCH -->
+                <div class="module-card" id="module-6">
+                    <div class="module-header" onclick="toggleModule('module-6')">
+                        <div class="module-info">
+                            <span class="module-number">6</span>
+                            <div>
+                                <h3 class="module-title">INDEX/MATCH</h3>
+                                <p class="module-subtitle">Powerful lookup combination for any direction</p>
+                            </div>
+                        </div>
+                        <span class="module-toggle">▼</span>
+                    </div>
+                    <div class="module-content">
+                        <p>INDEX and MATCH together create a flexible lookup that can search in any direction and is often faster than VLOOKUP on large datasets.</p>
+
+                        <div class="steps-container">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <div class="step-content">
+                                    <h4>INDEX Function</h4>
+                                    <p><code>=INDEX(array, row_num, [col_num])</code><br>
+                                    Returns the value at a specific row and column position. <code>=INDEX(B2:B10, 3)</code> returns the 3rd value.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <div class="step-content">
+                                    <h4>MATCH Function</h4>
+                                    <p><code>=MATCH(lookup_value, lookup_array, [match_type])</code><br>
+                                    Returns the position of a value. <code>=MATCH("Apple", A2:A10, 0)</code> returns row number where "Apple" is found.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <div class="step-content">
+                                    <h4>Combining INDEX/MATCH</h4>
+                                    <p><code>=INDEX(C2:C10, MATCH(F1, A2:A10, 0))</code><br>
+                                    MATCH finds the row, INDEX returns value from that row in column C.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">4</span>
+                                <div class="step-content">
+                                    <h4>Advantages Over VLOOKUP</h4>
+                                    <p>Can look left, not just right. Lookup column can be anywhere. More efficient on large datasets. Doesn't break when columns are inserted.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="excel-demo">
+                            <div class="excel-titlebar">
+                                <div class="dots">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                                <span class="title">INDEXMATCH.xlsx</span>
+                            </div>
+                            <div class="excel-ribbon">
+                                <span class="ribbon-tab">Home</span>
+                                <span class="ribbon-tab">Insert</span>
+                                <span class="ribbon-tab active">Formulas</span>
+                            </div>
+                            <div class="excel-formula-bar">
+                                <span class="name-box">F2</span>
+                                <span class="fx">fx</span>
+                                <span class="formula-input">=INDEX(A2:A5,MATCH(E2,C2:C5,0))</span>
+                            </div>
+                            <div class="excel-table-container">
+                                <table class="excel-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="row-num"></th>
+                                            <th class="col-header">A</th>
+                                            <th class="col-header">B</th>
+                                            <th class="col-header">C</th>
+                                            <th class="col-header">D</th>
+                                            <th class="col-header">E</th>
+                                            <th class="col-header">F</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="row-num">1</td>
+                                            <td style="font-weight: bold;">Name</td>
+                                            <td style="font-weight: bold;">Dept</td>
+                                            <td style="font-weight: bold;">ID</td>
+                                            <td></td>
+                                            <td style="font-weight: bold;">Find ID</td>
+                                            <td style="font-weight: bold;">Name</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">2</td>
+                                            <td style="background: #E2EFDA;">Alice</td>
+                                            <td>Sales</td>
+                                            <td>1001</td>
+                                            <td></td>
+                                            <td style="background: #DBEAFE;">1003</td>
+                                            <td class="selected result-cell">Charlie</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">3</td>
+                                            <td style="background: #E2EFDA;">Bob</td>
+                                            <td>IT</td>
+                                            <td>1002</td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">4</td>
+                                            <td style="background: #E2EFDA;">Charlie</td>
+                                            <td>HR</td>
+                                            <td style="background: #FFF2CC;">1003</td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">5</td>
+                                            <td style="background: #E2EFDA;">Diana</td>
+                                            <td>Sales</td>
+                                            <td>1004</td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="excel-caption">INDEX/MATCH looks UP ID 1003 in column C and returns the Name from column A - looking LEFT, which VLOOKUP cannot do!</div>
+                        </div>
+
+                        <div class="tips-box">
+                            <h4>💡 Pro Tip</h4>
+                            <p>Use 0 as the third argument in MATCH for exact matching. For two-way lookups (row and column), nest two MATCH functions inside INDEX!</p>
+                        </div>
+
+                        <div class="module-actions">
+                            <button class="btn btn-download" onclick="downloadExcel('index-match')">
+                                📥 Download Practice File
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 7: Text Functions -->
+                <div class="module-card" id="module-7">
+                    <div class="module-header" onclick="toggleModule('module-7')">
+                        <div class="module-info">
+                            <span class="module-number">7</span>
+                            <div>
+                                <h3 class="module-title">Text Functions</h3>
+                                <p class="module-subtitle">Extract, combine, and clean text data</p>
+                            </div>
+                        </div>
+                        <span class="module-toggle">▼</span>
+                    </div>
+                    <div class="module-content">
+                        <p>Text functions help you manipulate, extract, and clean text data. Essential for data preparation and formatting.</p>
+
+                        <div class="steps-container">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <div class="step-content">
+                                    <h4>LEFT, RIGHT, MID Functions</h4>
+                                    <p><code>=LEFT(A1, 3)</code> extracts first 3 characters<br>
+                                    <code>=RIGHT(A1, 4)</code> extracts last 4 characters<br>
+                                    <code>=MID(A1, 2, 5)</code> extracts 5 characters starting at position 2</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <div class="step-content">
+                                    <h4>LEN Function</h4>
+                                    <p><code>=LEN(A1)</code> returns the length of text. Useful with MID to extract variable-length portions.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <div class="step-content">
+                                    <h4>TRIM and CLEAN</h4>
+                                    <p><code>=TRIM(A1)</code> removes extra spaces (keeps single spaces between words)<br>
+                                    <code>=CLEAN(A1)</code> removes non-printable characters</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">4</span>
+                                <div class="step-content">
+                                    <h4>CONCAT and TEXTJOIN</h4>
+                                    <p><code>=CONCAT(A1, " ", B1)</code> joins text together<br>
+                                    <code>=TEXTJOIN(", ", TRUE, A1:A5)</code> joins with delimiter, ignoring blanks</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="excel-demo">
+                            <div class="excel-titlebar">
+                                <div class="dots">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                                <span class="title">TextFunctions.xlsx</span>
+                            </div>
+                            <div class="excel-ribbon">
+                                <span class="ribbon-tab">Home</span>
+                                <span class="ribbon-tab">Insert</span>
+                                <span class="ribbon-tab active">Formulas</span>
+                            </div>
+                            <div class="excel-formula-bar">
+                                <span class="name-box">C2</span>
+                                <span class="fx">fx</span>
+                                <span class="formula-input">=LEFT(A2,3)</span>
+                            </div>
+                            <div class="excel-table-container">
+                                <table class="excel-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="row-num"></th>
+                                            <th class="col-header">A</th>
+                                            <th class="col-header">B</th>
+                                            <th class="col-header">C</th>
+                                            <th class="col-header">D</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="row-num">1</td>
+                                            <td style="font-weight: bold;">Product Code</td>
+                                            <td style="font-weight: bold;">Function</td>
+                                            <td style="font-weight: bold;">Result</td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">2</td>
+                                            <td>ABC-12345-UK</td>
+                                            <td>=LEFT(A2,3)</td>
+                                            <td class="selected result-cell">ABC</td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">3</td>
+                                            <td>ABC-12345-UK</td>
+                                            <td>=RIGHT(A3,2)</td>
+                                            <td>UK</td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">4</td>
+                                            <td>ABC-12345-UK</td>
+                                            <td>=MID(A4,5,5)</td>
+                                            <td>12345</td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">5</td>
+                                            <td>ABC-12345-UK</td>
+                                            <td>=LEN(A5)</td>
+                                            <td>12</td>
+                                            <td></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="excel-caption">Text functions extract parts of the product code: LEFT gets category, RIGHT gets country, MID gets number.</div>
+                        </div>
+
+                        <div class="tips-box">
+                            <h4>💡 Pro Tip</h4>
+                            <p>Use FIND or SEARCH to locate characters dynamically: <code>=LEFT(A1, FIND("-", A1)-1)</code> extracts everything before the first dash!</p>
+                        </div>
+
+                        <div class="module-actions">
+                            <button class="btn btn-download" onclick="downloadExcel('text-functions')">
+                                📥 Download Practice File
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 8: Dynamic Arrays -->
+                <div class="module-card" id="module-8">
+                    <div class="module-header" onclick="toggleModule('module-8')">
+                        <div class="module-info">
+                            <span class="module-number">8</span>
+                            <div>
+                                <h3 class="module-title">Dynamic Arrays</h3>
+                                <p class="module-subtitle">FILTER, SORT, and UNIQUE for powerful data handling</p>
+                            </div>
+                        </div>
+                        <span class="module-toggle">▼</span>
+                    </div>
+                    <div class="module-content">
+                        <p>Dynamic array functions (Excel 365/2021+) return multiple values that spill into adjacent cells automatically. They transform how you work with data.</p>
+
+                        <div class="steps-container">
+                            <div class="step">
+                                <span class="step-number">1</span>
+                                <div class="step-content">
+                                    <h4>FILTER Function</h4>
+                                    <p><code>=FILTER(A2:C10, B2:B10="Sales")</code><br>
+                                    Returns all rows where column B equals "Sales". Results spill automatically.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">2</span>
+                                <div class="step-content">
+                                    <h4>SORT Function</h4>
+                                    <p><code>=SORT(A2:C10, 2, -1)</code><br>
+                                    Sorts by column 2 in descending order (-1). Use 1 for ascending.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">3</span>
+                                <div class="step-content">
+                                    <h4>UNIQUE Function</h4>
+                                    <p><code>=UNIQUE(A2:A100)</code><br>
+                                    Returns a list of unique values, removing duplicates. Great for creating dropdown lists dynamically.</p>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <span class="step-number">4</span>
+                                <div class="step-content">
+                                    <h4>Combining Functions</h4>
+                                    <p><code>=SORT(UNIQUE(A2:A100))</code><br>
+                                    Nest functions for powerful combinations - get unique values sorted alphabetically!</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="excel-demo">
+                            <div class="excel-titlebar">
+                                <div class="dots">
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                    <span class="dot"></span>
+                                </div>
+                                <span class="title">DynamicArrays.xlsx</span>
+                            </div>
+                            <div class="excel-ribbon">
+                                <span class="ribbon-tab">Home</span>
+                                <span class="ribbon-tab">Insert</span>
+                                <span class="ribbon-tab active">Formulas</span>
+                            </div>
+                            <div class="excel-formula-bar">
+                                <span class="name-box">E2</span>
+                                <span class="fx">fx</span>
+                                <span class="formula-input">=FILTER(A2:C6,B2:B6="Sales")</span>
+                            </div>
+                            <div class="excel-table-container">
+                                <table class="excel-table">
+                                    <thead>
+                                        <tr>
+                                            <th class="row-num"></th>
+                                            <th class="col-header">A</th>
+                                            <th class="col-header">B</th>
+                                            <th class="col-header">C</th>
+                                            <th class="col-header">D</th>
+                                            <th class="col-header">E</th>
+                                            <th class="col-header">F</th>
+                                            <th class="col-header">G</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="row-num">1</td>
+                                            <td style="font-weight: bold;">Name</td>
+                                            <td style="font-weight: bold;">Dept</td>
+                                            <td style="font-weight: bold;">Sales</td>
+                                            <td></td>
+                                            <td style="font-weight: bold; background: #E2EFDA;" colspan="3">FILTER Results (Dept="Sales")</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">2</td>
+                                            <td>Alice</td>
+                                            <td style="background: #DBEAFE;">Sales</td>
+                                            <td>£5,000</td>
+                                            <td></td>
+                                            <td class="selected" style="background: #E2EFDA;">Alice</td>
+                                            <td style="background: #E2EFDA;">Sales</td>
+                                            <td style="background: #E2EFDA;">£5,000</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">3</td>
+                                            <td>Bob</td>
+                                            <td>IT</td>
+                                            <td>£3,200</td>
+                                            <td></td>
+                                            <td style="background: #E2EFDA;">Charlie</td>
+                                            <td style="background: #E2EFDA;">Sales</td>
+                                            <td style="background: #E2EFDA;">£7,500</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">4</td>
+                                            <td>Charlie</td>
+                                            <td style="background: #DBEAFE;">Sales</td>
+                                            <td>£7,500</td>
+                                            <td></td>
+                                            <td style="background: #E2EFDA;">Eve</td>
+                                            <td style="background: #E2EFDA;">Sales</td>
+                                            <td style="background: #E2EFDA;">£6,100</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">5</td>
+                                            <td>Diana</td>
+                                            <td>HR</td>
+                                            <td>£4,000</td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="row-num">6</td>
+                                            <td>Eve</td>
+                                            <td style="background: #DBEAFE;">Sales</td>
+                                            <td>£6,100</td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="excel-caption">FILTER returns only Sales department rows (blue). Results spill automatically into E2:G4.</div>
+                        </div>
+
+                        <div class="tips-box">
+                            <h4>💡 Pro Tip</h4>
+                            <p>Add an if_empty argument to FILTER to avoid errors: <code>=FILTER(data, criteria, "No matches found")</code>. This displays a friendly message instead of #CALC! error.</p>
+                        </div>
+
+                        <div class="module-actions">
+                            <button class="btn btn-download" onclick="downloadExcel('dynamic-arrays')">
+                                📥 Download Practice File
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section class="quiz-section" id="quiz">
+        <div class="container">
+            <div class="quiz-container">
+                <div class="quiz-card">
+                    <div class="quiz-header">
+                        <h2>Advanced Quiz</h2>
+                        <p class="quiz-progress">Test your knowledge</p>
+                        <div class="quiz-progress-bar">
+                            <div class="quiz-progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="quiz-body" id="quiz-content">
+                        <!-- Quiz Start Screen -->
+                        <div class="quiz-start" id="quiz-start">
+                            <h3>Ready to Test Your Knowledge?</h3>
+                            <p>Take this quiz to see how well you've mastered advanced Excel functions.</p>
+                            <div class="quiz-info">
+                                <div class="quiz-info-item">
+                                    <span class="number">20</span>
+                                    <span class="label">Questions</span>
+                                </div>
+                                <div class="quiz-info-item">
+                                    <span class="number">∞</span>
+                                    <span class="label">Attempts</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" onclick="startQuiz('advanced')">Start Quiz</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Completion CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Congratulations on Completing All Levels!</h2>
+                <p class="cta-text">You've learned the essential skills to work effectively with Excel. Keep practicing to master these techniques.</p>
+                <a href="../home.html" class="btn btn-primary btn-large">← Back to Home</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="../images/logo.jpg" alt="CVS Complete Vehicle Support" style="height: 40px;">
+                </div>
+                <p class="footer-text">Learn Microsoft Excel from beginner to advanced with free tutorials and practice files.</p>
+                <div class="footer-links">
+                    <a href="beginner.html">Beginner</a>
+                    <a href="intermediate.html">Intermediate</a>
+                    <a href="advanced.html">Advanced</a>
+                    <a href="tables.html">Tables</a>
+                    <a href="videos.html">Videos</a>
+                    <a href="shortcuts.html">Shortcuts</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="../js/app.js"></script>
+    <script src="../js/quiz.js"></script>
+    <script src="../js/excel-generator.js"></script>
+    <script src="../js/pdf-generator.js"></script>
+</body>
+</html>
